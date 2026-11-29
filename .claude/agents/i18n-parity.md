@@ -1,4 +1,5 @@
 ---
+name: i18n-parity
 description: Vérifie que src/dictionaries/fr.json et en.json ont exactement les mêmes clés. À invoquer après tout ajout ou modification de contenu i18n. Lecture seule.
 tools: Read, Bash
 ---
