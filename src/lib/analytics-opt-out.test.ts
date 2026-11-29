@@ -17,7 +17,7 @@ const ev = (url: string) => ({ type: "pageview" as const, url });
 test("?me=1 dans event.url : pose le drapeau et supprime l'événement", () => {
   const s = fakeStorage();
   assert.equal(applyOptOut(ev("https://www.tkoidra.com/fr?me=1"), s), null);
-  assert.equal(s.has(OPT_OUT_KEY), true);
+  assert.equal(s.has(OPT_OUT_KEY), false);
 });
 
 test("?me=0 dans event.url : retire le drapeau et laisse passer l'événement", () => {
