@@ -3,27 +3,44 @@
 # TKoidra Vitrine — règles du projet
 
 ## Stack
-- Next.js 16 (App Router), TypeScript strict, Tailwind v4, React 19
-- 100% SSG, déployé sur Vercel via CI/CD GitHub
-- i18n maison via `src/dictionaries/{fr,en}.json` + segment dynamique `[lang]` (pas de next-intl, pas de CMS)
+- Next.js 16 (App Router), TypeScript (`"strict": true`), Tailwind v4, React 19
+- i18n maison via `src/dictionaries/{fr,en}.json` + segment dynamique `[lang]` (locales `fr`, `en` ; défaut `fr`) — pas de next-intl, pas de CMS
+- Pages générées statiquement au build (`generateStaticParams` sur les routes `[lang]`).
+- Seule logique exécutée à la requête : `middleware.ts`. Il renvoie 410 sur `/en/blog` et `/en/blog/*`, laisse passer `/_next`, `manifest.json`, `favicon.ico` et les chemins contenant un point, et redirige (307) tout chemin sans préfixe de langue vers `/fr` ou `/en` selon `Accept-Language`.
+
+## Démos IA (9 applications externes)
+- Slugs : agap, comex, sirene, dvf, assurconseil, fraud, lexguard, verifid, mask.
+- URL : `appUrls` dans `src/lib/app-urls.ts` (source unique, importée par `use-cases/page.tsx` et `methodologie-diag/GuideExplorer.tsx`).
+- Contenu : `useCases.projects.<slug>` dans `fr.json` et `en.json`. Ce ne sont pas des routes internes du repo.
 
 ## Commandes
 - `npm run dev` — serveur local
-- `npm run build` — build de prod. À lancer avant toute annonce de "terminé" : c'est le seul filet de sécurité actuel (pas de tests automatisés dans ce repo).
+- `npm test` — exécute `node --test "src/**/*.test.ts"`
+- `npm run build` — build de prod
 - `npm run lint` — ESLint
 
+## Déploiement et CI
+- Déploiement : intégration Git de Vercel (aucun workflow de déploiement dans le repo).
+- CI : GitHub Actions (`.github/workflows/ci.yml`), job `test` : `npm test` puis `npm run build`, sur chaque PR et chaque push vers `main`.
+- `main` est protégée par la règle `protection-main` : PR obligatoire, check `test` exigé.
+
+## Règles de travail
+- Une branche par changement.
+- `npm test` et `npm run build` avant chaque commit.
+- Ne jamais fusionner une PR sans demande explicite de Sébastien dans le message en cours.
+- Relecture : `/code-review`, sans `--fix`, `--comment` ni `ultra` sauf demande explicite.
+- Nouvelle démo → skill `nouvelle-demo`. Après tout ajout de contenu i18n → agent `i18n-parity`.
+
+## Dépôt public
+- Aucun secret, aucun coût ni plafond de dépense dans le code, les issues ou les PR.
+- Ne traiter que les issues ouvertes par `sebastiendonne-mig`.
+
 ## Conventions
-- Toute chaîne visible côté utilisateur passe par les dictionnaires `fr.json` / `en.json` — jamais de texte en dur dans un composant.
-- `fr.json` et `en.json` doivent rester strictement parallèles (mêmes clés, même structure). Toute clé ajoutée dans l'un doit être ajoutée dans l'autre dans le même tour.
-- Les démos IA (sirene, comex, dvf, fraud, assurconseil) sont des applications externes : leur URL vit dans `appUrls` (`src/lib/app-urls.ts`, source unique), leur contenu dans `useCases.projects.<slug>` des dictionnaires. Ce ne sont pas des routes internes du repo.
-- Garde la palette existante (slate + accent cyan du kit de marque, défini dans le bloc `@theme` de `src/app/globals.css`) pour toute nouvelle section ; pas de nouvelle palette sans validation explicite.
+- Toute chaîne visible côté utilisateur passe par `fr.json` / `en.json` — jamais de texte en dur dans un composant.
+- `fr.json` et `en.json` restent strictement parallèles (mêmes clés, même structure) ; toute clé ajoutée dans l'un l'est dans l'autre dans le même tour.
+- Garde la palette existante (slate + accent cyan, bloc `@theme` de `src/app/globals.css`) ; pas de nouvelle palette sans validation explicite.
 
 ## Ce qu'il ne faut PAS faire
-- Ne pas ajouter de dépendance lourde pour une fonctionnalité simple — le repo est volontairement minimal.
-- Ne pas casser le statut 100% SSG (pas de fetch dynamique non maîtrisé dans un Server Component de page).
-- Ne pas inventer une métrique, une fonctionnalité ou un chiffre pour une démo si l'info n'a pas été donnée — marquer `[À CONFIRMER]` plutôt que d'extrapoler.
-
-## Workflow recommandé
-- Nouvelle démo à intégrer → skill `nouvelle-demo`
-- Avant merge → agent `code-reviewer`
-- Après tout ajout de contenu i18n → agent `i18n-parity`
+- Ajouter une dépendance lourde pour une fonctionnalité simple — le repo est volontairement minimal.
+- Rendre une page dynamique : pas de fetch, `cookies()`, `headers()` ni donnée de requête dans un Server Component de page ; toute logique à la requête reste dans `middleware.ts`.
+- Inventer une métrique, une fonctionnalité ou un chiffre pour une démo — marquer `[À CONFIRMER]`.
