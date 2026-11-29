@@ -25,13 +25,19 @@ Taper `/pr <n>` vaut demande explicite de Sébastien pour commiter, pousser la b
 1. **Contrôles** :
    - `git branch --show-current` → refus si `main` ou `master`.
    - `gh issue view <n> --json author,state,title` → si l'auteur n'est pas `sebastiendonne-mig` ou si l'issue est fermée, arrête-toi et dis pourquoi.
+   - `git fetch origin`, puis `git rev-list --count HEAD..origin/main` : si le résultat est supérieur à 0, la branche est en retard → `git merge origin/main`. **Jamais de rebase ni de force push.** En cas de conflit : `git merge --abort`, arrête-toi et liste les fichiers en conflit.
    - `git status --short` et `git diff origin/main --stat` : s'il n'y a aucun changement, arrête-toi.
-2. **Tests et build** : `npm test`, puis `npm run build`. En cas d'échec, corrige puis relance les deux, jusqu'à ce qu'ils passent. Si tu ne trouves pas la cause, arrête-toi et rapporte la sortie.
+2. **Tests et build** : `npm test`, puis `npm run build`. En cas d'échec, corrige puis relance les deux. **Au plus 2 tentatives de correction** : si ça échoue encore après la deuxième, arrête-toi et rapporte la sortie brute (commande, code de sortie, erreur).
 3. **Lint** : `npm run lint`, puis `gh issue view 26 --json state`.
    - Issue #26 ouverte : rapporte le résultat (nombre d'erreurs et d'avertissements, et lesquels sont nouveaux par rapport à `main`) sans bloquer.
    - Issue #26 fermée : le lint devient bloquant, traite-le comme l'étape 2.
-4. **Relecture** par un sous-agent en lecture seule. La documentation ne prévoit pas qu'une skill lance `/code-review` : on utilise l'alternative documentée, un sous-agent intégré `Plan` (« read-only tools; Write and Edit are denied »). Lance-le avec l'outil Agent, `subagent_type: "Plan"`, avec ce prompt :
-   > Relis en lecture seule les changements de la branche courante par rapport à origin/main, pour l'issue #<n> « <titre> ». N'écris, ne modifie et ne supprime aucun fichier, y compris par Bash ; seules commandes permises : `git diff origin/main`, `git status --short`, `git log origin/main..HEAD`, et la lecture des fichiers (y compris les nouveaux fichiers non suivis). Cherche les bugs de correction, les ruptures des règles de CLAUDE.md (i18n fr/en parallèle, texte en dur, page rendue dynamique, palette, dépendance lourde, dépôt public) et ce qui ne répond pas à l'issue. Pour chaque point : fichier:ligne, gravité (important / mineur), scénario concret d'échec. Pas de point de style. Si rien d'important, dis-le.
+4. **Relecture** par l'agent `relecteur` (`.claude/agents/relecteur.md` : Read, Grep, Glob, sans Bash). La documentation ne prévoit pas qu'une skill lance `/code-review` ; l'agent n'ayant pas Bash, c'est toi qui produis le diff :
+   - Lance toi-même `git diff origin/main`. Les fichiers nouveaux non suivis n'y figurent pas : ajoute-les d'abord avec `git add -N <fichier>` (ils apparaissent alors dans le diff, sans être commités).
+   - Lance l'agent avec l'outil Agent, `subagent_type: "relecteur"`, et une demande de la forme :
+     > Issue #<n> « <titre> ». Relis ce diff selon tes consignes.
+     > ```diff
+     > <sortie complète de git diff origin/main>
+     > ```
    - Corrige les points **importants**, **une seule fois** ; puis relance `npm test` et `npm run build`.
    - Note ce qui n'a pas été corrigé (points mineurs, ou points importants écartés, avec la raison).
 5. **Commit** : `git add` des seuls fichiers du changement (jamais de `.env*`), message `<type>: <résumé> (#<n>)`, terminé par la ligne d'attribution demandée par le système.

@@ -28,7 +28,7 @@
 - Une branche par changement.
 - `npm test` et `npm run build` avant chaque commit.
 - Ne jamais fusionner une PR sans demande explicite de Sébastien dans le message en cours.
-- Relecture : `/code-review`, sans `--fix`, `--comment` ni `ultra` sauf demande explicite.
+- Relecture : dans `/pr`, agent `relecteur` ; à la demande, `/code-review` sans `--fix`, `--comment` ni `ultra`.
 - Nouvelle démo → skill `nouvelle-demo`. Après tout ajout de contenu i18n → agent `i18n-parity`.
 
 ## Chaîne de travail
