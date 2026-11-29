@@ -28,8 +28,11 @@
 - Une branche par changement.
 - `npm test` et `npm run build` avant chaque commit.
 - Ne jamais fusionner une PR sans demande explicite de Sébastien dans le message en cours.
-- Relecture : `/code-review`, sans `--fix`, `--comment` ni `ultra` sauf demande explicite.
+- Relecture : dans `/pr`, agent `relecteur` ; à la demande, `/code-review` sans `--fix`, `--comment` ni `ultra`.
 - Nouvelle démo → skill `nouvelle-demo`. Après tout ajout de contenu i18n → agent `i18n-parity`.
+
+## Chaîne de travail
+`/ticket` (constats → issues) → `/plan <n>` (plan, accord de Sébastien) → implémentation sur une branche → `/pr <n>` (tests, build, relecture, PR, checks) → Sébastien regarde la prévisualisation Vercel et dit « fusionne » dans un message séparé.
 
 ## Dépôt public
 - Aucun secret, aucun coût ni plafond de dépense dans le code, les issues ou les PR.
