@@ -12,7 +12,7 @@
     "@formatjs/intl-localematcher": "^0.8.10",
     "@vercel/analytics": "^2.0.1",
     "negotiator": "^1.0.0",
-    "next": "16.2.9",
+    "next": "16.4.6",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
