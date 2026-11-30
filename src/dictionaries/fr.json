@@ -23,7 +23,7 @@
       "items": [
         { "slug": "assurconseil", "name": "AssurConseil", "text": "RAG agentique sur des contrats d'assurance : citations obligatoires, comparaison Claude / Mistral (inférence dans l'UE)." },
         { "slug": "fraud", "name": "Fraud Agent", "text": "Agent de pré-instruction de sinistres : des règles décident du routage, un agent Claude propose, un gestionnaire valide." },
-        { "slug": "mask", "name": "mask", "text": "Pseudonymisation de texte dans le navigateur avec un modèle open weight : seuils publiés avant la mesure, résultats affichés, échecs compris." }
+        { "slug": "mask", "name": "mask", "text": "Pseudonymisation de texte dans le navigateur avec un modèle open weight." }
       ],
       "allLink": "Voir les 9 cas d'usage"
     },
@@ -74,7 +74,7 @@
       "assurconseil": {
         "title": "AssurConseil RAG",
         "description": "Assistant RAG agentique pour l'interprétation de contrats d'assurance, avec comparaison Claude / Mistral en mode document.",
-        "demonstrates": "Industrialiser un RAG : évaluation avant mise en production, garde-fous de coût, inférence Mistral dans l'UE, tracée par journal d'audit, déploiement progressif. Réponses évaluées par un juge LLM d'un autre fournisseur : 9 pièges sur 10 détectés, 7 erreurs réelles confirmées sur 40 (méthode et limites sur le blog).",
+        "demonstrates": "Industrialiser un RAG : évaluation avant mise en production, garde-fous de coût, inférence Mistral dans l'UE, tracée par journal d'audit, déploiement progressif. Réponses évaluées par un juge LLM d'un autre fournisseur : 9 pièges sur 10 détectés, 7 erreurs réelles confirmées sur 40.",
         "tag": "RAG & Agents IA",
         "theme": "documents-rag",
         "challenge": "Les conseillers assurance doivent naviguer des dizaines de pages de conditions générales pour répondre avec précision aux questions clients, sous la contrainte du devoir de conseil réglementaire — une erreur d'interprétation ou une garantie mal citée engage la responsabilité de l'assureur.",
@@ -386,7 +386,7 @@
       "mask": {
         "title": "mask",
         "description": "Pseudonymiser un texte dans le navigateur avec un modèle open weight. Préversion en ligne, résultats mesurés affichés.",
-        "demonstrates": "Évaluer un modèle open weight sur des seuils publiés avant de mesurer, puis le mettre en ligne avec ses résultats, échecs compris.",
+        "demonstrates": "Évaluer un modèle open weight, puis le mettre en ligne avec ses résultats, échecs compris.",
         "tag": "IA OPEN WEIGHT & DONNÉES PERSONNELLES",
         "theme": "conformite-risques",
         "challenge": "Avant de confier un document à une IA générative, avocats, experts-comptables et services RH ont intérêt à en retirer les données identifiantes : noms, adresses, IBAN, numéros de sécurité sociale. Si le traitement se fait dans le navigateur, le document ne quitte jamais l'ordinateur.",
@@ -396,11 +396,6 @@
             "icon": "🔒",
             "title": "Rien ne quitte le navigateur",
             "description": "Le texte reste sur l'ordinateur du visiteur ; seul le modèle est téléchargé, et chaque fichier est vérifié par empreinte. Contrôlé sur la version en ligne."
-          },
-          {
-            "icon": "📏",
-            "title": "Seuils publiés avant de mesurer",
-            "description": "Objectifs de détection et de chargement fixés à l'avance ; tout changement passe par un amendement daté et justifié."
           },
           {
             "icon": "🧪",
