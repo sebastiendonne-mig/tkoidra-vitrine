@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { getDictionary } from "../../../get-dictionary";
 import { i18n } from "../../../../i18n-config";
 import { SITE_URL } from "../../../lib/site";
 import { OpenAppButton } from "../../../components/OpenAppButton";
 import { appUrls } from "../../../lib/app-urls";
+import { sortByDemoOrder } from "../../../lib/demo-order";
 import { OverviewGrid } from "./OverviewGrid";
 
 interface Feature {
@@ -33,7 +32,6 @@ interface Project {
   demonstrates: string;
   tag: string;
   theme: string;
-  featured?: boolean;
   challenge: string;
   solution: string;
   features: Feature[];
@@ -141,14 +139,8 @@ function Demonstrates({ label, text }: { label: string; text: string }) {
   );
 }
 
-// titleTag : h4 sous un h3 (fiches en vedette), h3 directement sous le h2 (fiches compactes) — pas de saut de niveau.
-function FeatureGrid({
-  features,
-  titleTag: TitleTag = "h4",
-}: {
-  features: Feature[];
-  titleTag?: "h3" | "h4";
-}) {
+// Titres des fonctionnalités en h3, directement sous le h2 de la fiche — pas de saut de niveau.
+function FeatureGrid({ features }: { features: Feature[] }) {
   return (
     <div
       className={
@@ -169,160 +161,11 @@ function FeatureGrid({
           <span className="text-2xl" role="img" aria-label={feature.title}>
             {feature.icon}
           </span>
-          <TitleTag className="text-sm font-bold text-slate-100">{feature.title}</TitleTag>
+          <h3 className="text-sm font-bold text-slate-100">{feature.title}</h3>
           <p className="text-xs leading-6 text-slate-400">{feature.description}</p>
         </div>
       ))}
     </div>
-  );
-}
-
-function MethodBridgeLink({
-  lang,
-  bridge,
-}: {
-  lang: string;
-  bridge: MethodBridge;
-}) {
-  const href = `/${lang}/${bridge.path}${bridge.hash ? `#${bridge.hash}` : ""}`;
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-accent-hover transition-colors"
-    >
-      {bridge.label}
-      <span aria-hidden>&#8594;</span>
-    </Link>
-  );
-}
-
-function FeaturedCard({
-  lang,
-  slug,
-  project,
-  labels,
-  appLink,
-  index,
-  priorityImage,
-}: {
-  lang: string;
-  slug: string;
-  project: Project;
-  labels: SectionLabels;
-  appLink: AppLinkLabels;
-  index: number;
-  priorityImage: boolean;
-}) {
-  const appUrl = appUrls[slug];
-  return (
-    <section
-      id={slug}
-      className={`scroll-mt-28 sm:scroll-mt-24 space-y-10${index > 0 ? " border-t border-slate-800 pt-16" : ""}`}
-    >
-      <header className="space-y-4">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent">
-            {project.tag}
-          </span>
-          {appUrl && (
-            <OpenAppButton
-              href={appUrl}
-              label={appLink.label}
-              newTabLabel={appLink.newTab}
-              appName={project.title}
-              note={slug === "assurconseil" ? appLink.coldStartNote : undefined}
-            />
-          )}
-        </div>
-        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-slate-200 to-slate-400">
-          {project.title}
-        </h2>
-        <p className="text-lg leading-8 text-slate-400 max-w-2xl">{project.description}</p>
-      </header>
-
-      <Demonstrates label={labels.demonstrates} text={project.demonstrates} />
-
-      {project.image && (
-        <div className="overflow-hidden rounded-2xl border border-slate-800">
-          <Image
-            src={project.image.src}
-            width={project.image.width}
-            height={project.image.height}
-            alt={project.image.alt}
-            priority={priorityImage}
-            loading={priorityImage ? undefined : "lazy"}
-            sizes="(min-width: 896px) 56rem, 100vw"
-            className="h-auto w-full"
-          />
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-7 space-y-3 backdrop-blur-sm">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-rose-400" aria-hidden />
-            <h3 className="text-xs font-bold uppercase tracking-widest text-rose-400">
-              {labels.challenge}
-            </h3>
-          </div>
-          <p className="text-sm leading-7 text-slate-300">{project.challenge}</p>
-        </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-7 space-y-3 backdrop-blur-sm">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-            <h3 className="text-xs font-bold uppercase tracking-widest text-accent">
-              {labels.solution}
-            </h3>
-          </div>
-          <p className="text-sm leading-7 text-slate-300">{project.solution}</p>
-        </div>
-      </div>
-
-      <div className="space-y-6">
-        <h3 className="text-lg font-bold text-slate-200 border-b border-slate-800 pb-3">
-          {labels.features}
-        </h3>
-        <FeatureGrid features={project.features} />
-      </div>
-
-      {project.metrics && project.metrics.length > 0 && (
-        <div className="space-y-5">
-          <h3 className="text-lg font-bold text-slate-200 border-b border-slate-800 pb-3">
-            {labels.measured}
-          </h3>
-          <ul className="flex flex-wrap gap-2">
-            {project.metrics.map((metric) => (
-              <li
-                key={metric}
-                className="rounded-lg border border-accent/25 bg-accent/5 px-3 py-1.5 text-sm text-slate-300"
-              >
-                {metric}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="space-y-5">
-        <h3 className="text-lg font-bold text-slate-200 border-b border-slate-800 pb-3">
-          {labels.stack}
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1.5 text-xs font-mono font-medium text-slate-300"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {project.methodBridge && (
-        <MethodBridgeLink lang={lang} bridge={project.methodBridge} />
-      )}
-    </section>
   );
 }
 
@@ -366,7 +209,7 @@ function CompactCard({
 
       <Demonstrates label={labels.demonstrates} text={project.demonstrates} />
 
-      <FeatureGrid features={project.features} titleTag="h3" />
+      <FeatureGrid features={project.features} />
 
       <div className="flex flex-wrap gap-2">
         {project.stack.map((tech) => (
@@ -392,7 +235,7 @@ export default async function UseCasesPage({
 
   const useCases = dict?.useCases;
   const projects = useCases?.projects
-    ? (Object.entries(useCases.projects) as [string, Project][])
+    ? sortByDemoOrder(Object.entries(useCases.projects) as [string, Project][])
     : [];
   const themes: Theme[] = useCases?.themes ?? [];
   const themeLabel = (key: string) => themes.find((t) => t.key === key)?.label ?? key;
@@ -411,9 +254,6 @@ export default async function UseCasesPage({
     label: "Open the application",
     newTab: "opens in a new tab",
   };
-
-  const featuredSlugs = projects.filter(([, p]) => p.featured).map(([slug]) => slug);
-  let priorityAssigned = false;
 
   return (
     <main className="flex min-h-screen flex-col items-center bg-slate-950 text-white font-sans px-6 py-24">
@@ -442,41 +282,17 @@ export default async function UseCasesPage({
           />
         )}
 
-        {/* Featured demos — full case study */}
-        <div className="space-y-16">
-          {projects
-            .filter(([slug]) => featuredSlugs.includes(slug))
-            .map(([slug, project], index) => {
-              const isPriority = !priorityAssigned && !!project.image;
-              if (isPriority) priorityAssigned = true;
-              return (
-                <FeaturedCard
-                  key={slug}
-                  lang={lang}
-                  slug={slug}
-                  project={project}
-                  labels={labels}
-                  appLink={appLink}
-                  index={index}
-                  priorityImage={isPriority}
-                />
-              );
-            })}
-        </div>
-
-        {/* Compact demos */}
+        {/* Fiches — une seule liste, ordre de demoOrder, même format pour les 9 */}
         <div className="space-y-8 border-t border-slate-800 pt-16">
-          {projects
-            .filter(([slug]) => !featuredSlugs.includes(slug))
-            .map(([slug, project]) => (
-              <CompactCard
-                key={slug}
-                slug={slug}
-                project={project}
-                labels={labels}
-                appLink={appLink}
-              />
-            ))}
+          {projects.map(([slug, project]) => (
+            <CompactCard
+              key={slug}
+              slug={slug}
+              project={project}
+              labels={labels}
+              appLink={appLink}
+            />
+          ))}
         </div>
       </div>
     </main>

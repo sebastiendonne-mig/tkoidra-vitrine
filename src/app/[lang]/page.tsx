@@ -116,7 +116,7 @@ export default async function HomePage({
           </div>
         </header>
 
-        {/* Trois démonstrateurs phares */}
+        {/* Trois démonstrateurs : liste écrite dans home.demos, à réaligner à la main si demoOrder change */}
         <section className="space-y-8">
           <h2 className="border-b border-slate-800 pb-3 text-lg font-bold text-slate-200">
             {t.demos.heading}

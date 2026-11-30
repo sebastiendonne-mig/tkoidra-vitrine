@@ -19,11 +19,11 @@
     "cta": "Voir les cas d'usage",
     "methodLink": "Découvrir la méthode",
     "demos": {
-      "heading": "Trois démonstrateurs phares",
+      "heading": "Trois démonstrateurs",
       "items": [
         { "slug": "assurconseil", "name": "AssurConseil", "text": "RAG agentique sur des contrats d'assurance : citations obligatoires, comparaison Claude / Mistral (inférence dans l'UE)." },
         { "slug": "fraud", "name": "Fraud Agent", "text": "Agent de pré-instruction de sinistres : des règles décident du routage, un agent Claude propose, un gestionnaire valide." },
-        { "slug": "agap", "name": "AGAP", "text": "Arbitrage de portefeuille de projets : écart de perception Métier / DSI, scénarios, ligne de coupe budgétaire." }
+        { "slug": "mask", "name": "mask", "text": "Pseudonymisation de texte dans le navigateur avec un modèle open weight : seuils publiés avant la mesure, résultats affichés, échecs compris." }
       ],
       "allLink": "Voir les 9 cas d'usage"
     },
@@ -77,7 +77,6 @@
         "demonstrates": "Industrialiser un RAG : évaluation avant mise en production, garde-fous de coût, inférence Mistral dans l'UE, tracée par journal d'audit, déploiement progressif. Réponses évaluées par un juge LLM d'un autre fournisseur : 9 pièges sur 10 détectés, 7 erreurs réelles confirmées sur 40 (méthode et limites sur le blog).",
         "tag": "RAG & Agents IA",
         "theme": "documents-rag",
-        "featured": true,
         "challenge": "Les conseillers assurance doivent naviguer des dizaines de pages de conditions générales pour répondre avec précision aux questions clients, sous la contrainte du devoir de conseil réglementaire — une erreur d'interprétation ou une garantie mal citée engage la responsabilité de l'assureur.",
         "solution": "Un agent RAG agentique qui route chaque question vers le pattern le plus adapté (ReAct pour les recherches simples, Plan-and-Execute pour les questions à sous-parties), avec citation obligatoire des articles sources et refus explicite de répondre en l'absence de preuve documentaire — démonstration construite sur des contrats et une société fictifs (ARESIA Assurances), illustrant une architecture agentique de conseil réglementé. En mode document, la même question est envoyée en parallèle à Claude et à Mistral Large 3 (inférence Mistral exécutée dans l'UE) : réponses côte à côte, avec latence, tokens et coût.",
         "features": [
@@ -129,7 +128,6 @@
         "demonstrates": "Concevoir un agent borné pour un métier réglementé : ce que le code décide, ce que l'agent propose, ce que l'humain valide, avec un coût et une durée mesurés.",
         "tag": "IA agentique · humain dans la boucle",
         "theme": "conformite-risques",
-        "featured": true,
         "challenge": "Dans un service sinistres, la plupart des dossiers sont simples, mais ceux qui appellent une enquête ou un recours contre un tiers responsable demandent de croiser plusieurs pièces. Confier ce travail à une IA soulève trois questions : qui décide du routage, que se passe-t-il quand le modèle se trompe, et combien cela coûte-t-il ?",
         "solution": "Sur des sinistres fictifs, des règles métier calculent un score sur 50 et fixent un routage plancher (traitement automatique, investigation, alerte SIU). Jev (TypeSafe AI) lit le récit de l'assuré et le rapport de police : il peut relever le routage d'un niveau, jamais l'abaisser. Un agent Claude n'est appelé que si c'est utile, quand le dossier est suspect ou qu'un rapport de police est fourni. Il choisit ses outils, rend une proposition structurée, puis s'arrête : un gestionnaire valide ou rejette, motif à l'appui, avant que l'agent ne rédige un brouillon sans aucun envoi réel. Les seuils sont des choix de démonstration, non calibrés sur des données réelles.",
         "features": [
@@ -178,7 +176,6 @@
         "demonstrates": "Outiller une décision de portefeuille : rendre visibles les écarts Métier/DSI et arbitrer par scénarios, avec des justifications tracées.",
         "tag": "Gouvernance de Portefeuille & IA",
         "theme": "gouvernance-cadrage",
-        "featured": true,
         "challenge": "Un Directeur de Portefeuille arbitre chaque année des dizaines de projets sur la base de déclarations Métier et DSI structurellement biaisées : le Métier survalorise l'impact business, la DSI surestime l'effort et le risque technique pour se protéger. Sans mécanisme de médiation, l'arbitrage final devient un rapport de force politique plutôt qu'une décision objectivée.",
         "solution": "Une application de gouvernance qui fait challenger séparément chaque déclaration Métier et DSI par un agent Claude, calcule un indice de confiance et un score d'attractivité ajusté, puis visualise les conflits de perception avant l'arbitrage final — démonstration construite sur un portefeuille fictif de 6 projets, illustrant une médiation IA neutre entre deux acteurs aux intérêts divergents.",
         "features": [
@@ -392,7 +389,6 @@
         "demonstrates": "Évaluer un modèle open weight sur des seuils publiés avant de mesurer, puis le mettre en ligne avec ses résultats, échecs compris.",
         "tag": "IA OPEN WEIGHT & DONNÉES PERSONNELLES",
         "theme": "conformite-risques",
-        "featured": true,
         "challenge": "Avant de confier un document à une IA générative, avocats, experts-comptables et services RH ont intérêt à en retirer les données identifiantes : noms, adresses, IBAN, numéros de sécurité sociale. Si le traitement se fait dans le navigateur, le document ne quitte jamais l'ordinateur.",
         "solution": "Un pseudonymiseur qui tourne entièrement dans le navigateur : des règles pour les formats fixes, plus le modèle open weight camembert-ner (licence MIT), converti par nos soins et exécuté en WebAssembly. Le texte collé ne quitte pas l'ordinateur, ce qui a été vérifié sur la version en ligne ; seul le modèle est téléchargé, et chaque fichier est vérifié par empreinte avant usage. Les seuils de réussite ont été publiés avant tout essai, et chaque changement de cap passe par un amendement daté. En préversion, chaque remplacement doit être relu, et les limites mesurées sont affichées dans l'application. Seuils, amendements et résultats sont publics : github.com/sebastiendonne-mig/mask",
         "features": [

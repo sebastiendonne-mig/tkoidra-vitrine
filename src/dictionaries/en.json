@@ -19,11 +19,11 @@
     "cta": "See the use cases",
     "methodLink": "Discover the method",
     "demos": {
-      "heading": "Three flagship demonstrators",
+      "heading": "Three demonstrators",
       "items": [
         { "slug": "assurconseil", "name": "AssurConseil", "text": "Agentic RAG on insurance contracts: mandatory citations, Claude / Mistral comparison (inference in the EU)." },
         { "slug": "fraud", "name": "Fraud Agent", "text": "Claims pre-assessment agent: business rules set the routing, a Claude agent proposes, a handler decides." },
-        { "slug": "agap", "name": "AGAP", "text": "Project portfolio arbitration: business / IT perception gap, scenarios, budget cut-off line." }
+        { "slug": "mask", "name": "mask", "text": "Text pseudonymisation in the browser with an open-weight model: thresholds published before measuring, results on display, failures included." }
       ],
       "allLink": "See all 9 use cases"
     },
@@ -77,7 +77,6 @@
         "demonstrates": "Industrialising a RAG: evaluation before production, cost guardrails, Mistral inference in the EU, traced by audit log, progressive deployment. Answers evaluated by an LLM judge from another provider: 9 of 10 planted errors caught, 7 real errors confirmed out of 40 (method and limits on the blog, in French).",
         "tag": "RAG & AI Agents",
         "theme": "documents-rag",
-        "featured": true,
         "challenge": "Insurance advisors must navigate dozens of pages of general terms to answer client questions accurately, under regulatory duty-to-advise obligations — a misread clause or wrongly cited guarantee exposes the insurer to liability.",
         "solution": "An agentic RAG assistant that routes each question to the most suitable pattern (ReAct for direct lookups, Plan-and-Execute for multi-part questions), with mandatory source citation and explicit refusal to answer when no supporting document exists — a demo built on fictional contracts and a fictional company (ARESIA Assurances), illustrating an agentic architecture for regulated advisory use cases. In document mode, the same question is sent in parallel to Claude and Mistral Large 3 (Mistral inference run in the EU): answers side by side, with latency, tokens and cost.",
         "features": [
@@ -129,7 +128,6 @@
         "demonstrates": "Designing a bounded agent for a regulated business: what the code decides, what the agent proposes, what the human approves, with measured cost and latency.",
         "tag": "Agentic AI · Human in the Loop",
         "theme": "conformite-risques",
-        "featured": true,
         "challenge": "In a claims department, most cases are simple, but those that call for an investigation or a recovery claim against a liable third party require cross-checking several documents. Handing this work to AI raises three questions: who decides the routing, what happens when the model gets it wrong, and what does it cost?",
         "solution": "On fictional claims, business rules compute a score out of 50 and set a routing floor (straight-through processing, investigation, SIU alert). Jev (TypeSafe AI) reads the policyholder's statement and the police report: it can raise the routing by one level, never lower it. A Claude agent is called only when useful, when the case is suspicious or a police report is provided. It picks its tools, returns a structured proposal, then stops: a claims handler approves or rejects it with a reason, before the agent drafts a letter that is never actually sent. Thresholds are demonstration choices, not calibrated on real data.",
         "features": [
@@ -178,7 +176,6 @@
         "demonstrates": "Tooling a portfolio decision: surfacing Business/IT gaps and arbitrating through scenarios, with tracked justifications.",
         "tag": "Portfolio Governance & AI",
         "theme": "gouvernance-cadrage",
-        "featured": true,
         "challenge": "A Portfolio Director arbitrates dozens of projects every year based on structurally biased Business and IT declarations: Business overstates business impact, IT overstates effort and technical risk to protect itself. Without a mediation mechanism, final arbitration becomes a political power struggle rather than an objective decision.",
         "solution": "A governance application that has a Claude agent separately challenge each Business and IT declaration, computes a confidence index and an adjusted attractiveness score, then visualizes perception conflicts before final arbitration — a demo built on a fictional 6-project portfolio, illustrating neutral AI mediation between two parties with diverging interests.",
         "features": [
@@ -392,7 +389,6 @@
         "demonstrates": "Evaluating an open-weight model against thresholds published before measuring, then putting it online with its results, failures included.",
         "tag": "OPEN-WEIGHT AI & PERSONAL DATA",
         "theme": "conformite-risques",
-        "featured": true,
         "challenge": "Before handing a document to a generative AI, lawyers, accountants and HR teams should strip identifying data from it: names, addresses, IBANs, social security numbers. If processing happens in the browser, the document never leaves the computer.",
         "solution": "A pseudonymiser that runs entirely in the browser: rules for fixed formats, plus the open-weight camembert-ner model (MIT licence), converted by us and running in WebAssembly. Pasted text does not leave the computer, which was checked on the live version; only the model is downloaded, and each file is verified by checksum before use. Success thresholds were published before any test, and every change of course requires a dated amendment. As a preview, every replacement must be reviewed, and the measured limits are shown in the application. Thresholds, amendments and results are public: github.com/sebastiendonne-mig/mask",
         "features": [
