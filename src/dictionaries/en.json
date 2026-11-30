@@ -23,7 +23,7 @@
       "items": [
         { "slug": "assurconseil", "name": "AssurConseil", "text": "Agentic RAG on insurance contracts: mandatory citations, Claude / Mistral comparison (inference in the EU)." },
         { "slug": "fraud", "name": "Fraud Agent", "text": "Claims pre-assessment agent: business rules set the routing, a Claude agent proposes, a handler decides." },
-        { "slug": "mask", "name": "mask", "text": "Text pseudonymisation in the browser with an open-weight model: thresholds published before measuring, results on display, failures included." }
+        { "slug": "mask", "name": "mask", "text": "Text pseudonymisation in the browser with an open-weight model." }
       ],
       "allLink": "See all 9 use cases"
     },
@@ -74,7 +74,7 @@
       "assurconseil": {
         "title": "AssurConseil RAG",
         "description": "Agentic RAG assistant for insurance contract interpretation, with a Claude / Mistral comparison in document mode.",
-        "demonstrates": "Industrialising a RAG: evaluation before production, cost guardrails, Mistral inference in the EU, traced by audit log, progressive deployment. Answers evaluated by an LLM judge from another provider: 9 of 10 planted errors caught, 7 real errors confirmed out of 40 (method and limits on the blog, in French).",
+        "demonstrates": "Industrialising a RAG: evaluation before production, cost guardrails, Mistral inference in the EU, traced by audit log, progressive deployment. Answers evaluated by an LLM judge from another provider: 9 of 10 planted errors caught, 7 real errors confirmed out of 40.",
         "tag": "RAG & AI Agents",
         "theme": "documents-rag",
         "challenge": "Insurance advisors must navigate dozens of pages of general terms to answer client questions accurately, under regulatory duty-to-advise obligations — a misread clause or wrongly cited guarantee exposes the insurer to liability.",
@@ -386,7 +386,7 @@
       "mask": {
         "title": "mask",
         "description": "Pseudonymising text in the browser with an open-weight model. Live preview, measured results on display.",
-        "demonstrates": "Evaluating an open-weight model against thresholds published before measuring, then putting it online with its results, failures included.",
+        "demonstrates": "Evaluating an open-weight model, then putting it online with its results, failures included.",
         "tag": "OPEN-WEIGHT AI & PERSONAL DATA",
         "theme": "conformite-risques",
         "challenge": "Before handing a document to a generative AI, lawyers, accountants and HR teams should strip identifying data from it: names, addresses, IBANs, social security numbers. If processing happens in the browser, the document never leaves the computer.",
@@ -396,11 +396,6 @@
             "icon": "🔒",
             "title": "Nothing leaves the browser",
             "description": "Text stays on the visitor's computer; only the model is downloaded, and each file is verified by checksum. Checked on the live version."
-          },
-          {
-            "icon": "📏",
-            "title": "Thresholds published before measuring",
-            "description": "Detection and loading targets set in advance; any change requires a dated, justified amendment."
           },
           {
             "icon": "🧪",

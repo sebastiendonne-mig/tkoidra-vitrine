@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .aider*
+
+# captures locales de Playwright MCP
+/.playwright-mcp/
