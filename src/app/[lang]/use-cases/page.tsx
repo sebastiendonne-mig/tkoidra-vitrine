@@ -13,32 +13,14 @@ interface Feature {
   description: string;
 }
 
-interface MethodBridge {
-  label: string;
-  path: string;
-  hash?: string;
-}
-
-interface ProjectImage {
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-}
-
 interface Project {
   title: string;
   description: string;
   demonstrates: string;
   tag: string;
   theme: string;
-  challenge: string;
-  solution: string;
   features: Feature[];
   stack: string[];
-  metrics?: string[];
-  methodBridge?: MethodBridge;
-  image?: ProjectImage;
 }
 
 interface AppLinkLabels {
@@ -53,12 +35,6 @@ interface Theme {
 }
 
 interface SectionLabels {
-  challenge: string;
-  solution: string;
-  features: string;
-  stack: string;
-  metrics?: string;
-  measured?: string;
   demonstrates: string;
 }
 
@@ -241,12 +217,6 @@ export default async function UseCasesPage({
   const themeLabel = (key: string) => themes.find((t) => t.key === key)?.label ?? key;
 
   const labels: SectionLabels = useCases?.sectionLabels ?? {
-    challenge: "Challenge",
-    solution: "Solution",
-    features: "Key Features",
-    stack: "Tech Stack",
-    metrics: "Results",
-    measured: "Measured figures",
     demonstrates: "What It Demonstrates",
   };
 
