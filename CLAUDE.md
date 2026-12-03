@@ -33,6 +33,9 @@
 
 ## Chaîne de travail
 `/ticket` (constats → issues) → `/plan <n>` (plan, accord de Sébastien) → implémentation sur une branche → `/pr <n>` (tests, build, relecture, PR, checks) → Sébastien regarde la prévisualisation Vercel et dit « fusionne » dans un message séparé.
+- Chaque issue a des « Critères d'acceptation » numérotés et une section « Ne doit pas changer » ; si elles manquent, `/plan` les propose et ne les ajoute à l'issue qu'après accord.
+- `/plan` suit chaque critère par son numéro et liste « Ce qui disparaît ».
+- `/pr` coche chaque point avec sa preuve et compare la production à la branche construite en local (texte, liens, images). Un critère non tenu, un point touché ou une section absente : fusion non proposée.
 
 ## Dépôt public
 - Aucun secret, aucun coût ni plafond de dépense dans le code, les issues ou les PR.

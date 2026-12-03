@@ -1,6 +1,6 @@
 ---
 name: ticket
-description: Transforme un ou plusieurs constats en texte libre en brouillons d'issues GitHub (titre, contexte, constat vérifié/supposé, critères d'acceptation, hors périmètre, label existant), après recherche de doublons. N'ouvre une issue qu'après accord explicite de Sébastien.
+description: Transforme un ou plusieurs constats en texte libre en brouillons d'issues GitHub (titre, contexte, constat vérifié/supposé, critères d'acceptation, ne doit pas changer, hors périmètre, label existant), après recherche de doublons. N'ouvre une issue qu'après accord explicite de Sébastien.
 disable-model-invocation: true
 argument-hint: "<constats en texte libre>"
 ---
@@ -42,11 +42,17 @@ Si la zone ci-dessus est vide, demande les constats et arrête-toi.
    **Supposé** : <hypothèses, chacune marquée [À VÉRIFIER]>
 
    ## Critères d'acceptation
-   - [ ] <condition testable : commande, sortie ou comportement observable>
+   1. [ ] <condition vérifiable à l'écran ou par une commande : page et constat attendu, ou commande et sortie attendue>
+
+   ## Ne doit pas changer
+   1. <élément qui doit rester intact (page, texte, lien, image, chiffre, comportement, fichier) et comment on le constate>
 
    ## Hors périmètre
    - <ce que l'issue ne couvre pas>
    ```
+
+   « Critères d'acceptation » et « Ne doit pas changer » sont obligatoires, numérotées et jamais vides. Si la demande n'en donne pas (ou n'en donne qu'une), propose-les, et indique **au-dessus du brouillon** (hors du corps publié) : « Proposés par la skill, à valider : critères n° …, Ne doit pas changer n° … ». Ne présente jamais une proposition comme une demande de Sébastien.
+   « Ne doit pas changer » liste ce qu'on contrôlera comme intact ; « Hors périmètre » liste ce que l'issue ne fera pas.
 
    Si un doublon probable existe, recommande de ne pas créer l'issue (ou de la créer en le référençant) et laisse Sébastien trancher.
 6. **Afficher TOUS les brouillons**, puis s'arrêter et attendre l'accord de Sébastien. Ne rien créer à ce stade.
