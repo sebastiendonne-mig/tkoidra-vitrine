@@ -45,19 +45,12 @@
       "title": "AI Use Cases | Sébastien Donné | TKoidra",
       "description": "Functional AI demonstrators, live and testable — from framing to production, illustrated by use cases in insurance, real estate, and compliance."
     },
-    "discoverLabel": "Explore project →",
     "appLink": {
       "label": "Open the application",
       "newTab": "opens in a new tab",
       "coldStartNote": "⏳ Slower first load: to keep costs down, the demo goes to sleep when no one is using it. On first access, the server restarts; after that, it responds normally."
     },
     "sectionLabels": {
-      "challenge": "Business Challenge",
-      "solution": "AI Solution",
-      "features": "Key Features",
-      "stack": "Tech Stack",
-      "metrics": "Results & Impact",
-      "measured": "Measured figures",
       "demonstrates": "What It Demonstrates"
     },
     "themes": [
@@ -77,8 +70,6 @@
         "demonstrates": "Industrialising a RAG: evaluation before production, cost guardrails, Mistral inference in the EU, traced by audit log, progressive deployment. Answers evaluated by an LLM judge from another provider: 9 of 10 planted errors caught, 7 real errors confirmed out of 40.",
         "tag": "RAG & AI Agents",
         "theme": "documents-rag",
-        "challenge": "Insurance advisors must navigate dozens of pages of general terms to answer client questions accurately, under regulatory duty-to-advise obligations — a misread clause or wrongly cited guarantee exposes the insurer to liability.",
-        "solution": "An agentic RAG assistant that routes each question to the most suitable pattern (ReAct for direct lookups, Plan-and-Execute for multi-part questions), with mandatory source citation and explicit refusal to answer when no supporting document exists — a demo built on fictional contracts and a fictional company (ARESIA Assurances), illustrating an agentic architecture for regulated advisory use cases. In document mode, the same question is sent in parallel to Claude and Mistral Large 3 (Mistral inference run in the EU): answers side by side, with latency, tokens and cost.",
         "features": [
           {
             "icon": "🔀",
@@ -109,18 +100,7 @@
           "Chroma",
           "Streamlit",
           "Google Cloud Run"
-        ],
-        "metrics": [],
-        "image": {
-          "src": "/use-cases/assurconseil.webp",
-          "width": 1658,
-          "height": 1352,
-          "alt": "Screenshot of the Claude / Mistral Large 3 comparison on AssurConseil RAG: an answer to a question about a provident contract's deductibles, with cited sources, latency, tokens and cost shown for each engine."
-        },
-        "methodBridge": {
-          "label": "See how this project was run",
-          "path": "methodologie-diag"
-        }
+        ]
       },
       "fraud": {
         "title": "Fraud Agent",
@@ -128,8 +108,6 @@
         "demonstrates": "Designing a bounded agent for a regulated business: what the code decides, what the agent proposes, what the human approves, with measured cost and latency.",
         "tag": "Agentic AI · Human in the Loop",
         "theme": "conformite-risques",
-        "challenge": "In a claims department, most cases are simple, but those that call for an investigation or a recovery claim against a liable third party require cross-checking several documents. Handing this work to AI raises three questions: who decides the routing, what happens when the model gets it wrong, and what does it cost?",
-        "solution": "On fictional claims, business rules compute a score out of 50 and set a routing floor (straight-through processing, investigation, SIU alert). Jev (TypeSafe AI) reads the policyholder's statement and the police report: it can raise the routing by one level, never lower it. A Claude agent is called only when useful, when the case is suspicious or a police report is provided. It picks its tools, returns a structured proposal, then stops: a claims handler approves or rejects it with a reason, before the agent drafts a letter that is never actually sent. Thresholds are demonstration choices, not calibrated on real data.",
         "features": [
           {
             "icon": "🎯",
@@ -153,22 +131,7 @@
           "HTML/JavaScript",
           "Vercel Functions",
           "Upstash Redis"
-        ],
-        "metrics": [
-          "$0.02-0.03 per analysis",
-          "10-20 s",
-          "15 live analyses per day, then a labelled replay (measured on 01/10/2026)"
-        ],
-        "image": {
-          "src": "/use-cases/fraud.webp",
-          "width": 1006,
-          "height": 768,
-          "alt": "Screenshot of an analysis on Fraud Agent: rules score of 0 out of 50, straight-through routing, the agent's step-by-step run and the start of its proposal, on a fictional claim."
-        },
-        "methodBridge": {
-          "label": "Same method as AssurConseil RAG: cut the risks before adding features, measure before announcing a figure, rehearse in preview before going to production.",
-          "path": "methodologie-diag"
-        }
+        ]
       },
       "agap": {
         "title": "AGAP",
@@ -176,8 +139,6 @@
         "demonstrates": "Tooling a portfolio decision: surfacing Business/IT gaps and arbitrating through scenarios, with tracked justifications.",
         "tag": "Portfolio Governance & AI",
         "theme": "gouvernance-cadrage",
-        "challenge": "A Portfolio Director arbitrates dozens of projects every year based on structurally biased Business and IT declarations: Business overstates business impact, IT overstates effort and technical risk to protect itself. Without a mediation mechanism, final arbitration becomes a political power struggle rather than an objective decision.",
-        "solution": "A governance application that has a Claude agent separately challenge each Business and IT declaration, computes a confidence index and an adjusted attractiveness score, then visualizes perception conflicts before final arbitration — a demo built on a fictional 6-project portfolio, illustrating neutral AI mediation between two parties with diverging interests.",
         "features": [
           {
             "icon": "🤖",
@@ -202,19 +163,7 @@
           "Claude (Anthropic API)",
           "Recharts",
           "Resend"
-        ],
-        "metrics": [],
-        "image": {
-          "src": "/use-cases/agap.webp",
-          "width": 1440,
-          "height": 900,
-          "alt": "Screenshot of the AGAP demo dashboard: a portfolio of 6 fictional projects with their arbitration status, in read-only demonstration mode."
-        },
-        "methodBridge": {
-          "label": "See the diagnose phase it illustrates",
-          "path": "methodologie-diag",
-          "hash": "phase-1"
-        }
+        ]
       },
       "lexguard": {
         "title": "LexGuard",
@@ -222,8 +171,6 @@
         "demonstrates": "Making a contract readable for a non-lawyer: red-flag signal detection and a plain-language verdict.",
         "tag": "COMPLIANCE & GENERATIVE AI",
         "theme": "documents-rag",
-        "challenge": "The mayor of a rural town, with no legal department, signs a telecom equipment contract under sales pressure — one that conceals a second leasing agreement with a long commitment term and near-impossible termination. Some towns have been sued for tens of thousands of euros after the fact.",
-        "solution": "A demonstration that analyzes a contract submitted as a PDF and flags, before signature, the warning signs of a risky arrangement (concealed contract, abnormal duration, tacit renewal) — in plain language, without ever ruling on the contract's legality or a company's reliability.",
         "features": [
           {
             "icon": "🚩",
@@ -245,14 +192,7 @@
           "Claude Sonnet 5",
           "Next.js",
           "Vercel Functions"
-        ],
-        "metrics": [],
-        "image": {
-          "src": "/use-cases/lexguard.webp",
-          "width": 1440,
-          "height": 1055,
-          "alt": "Screenshot of the LexGuard homepage: contract upload, an example of a detected warning signal, and the guarantee that no uploaded document is stored."
-        }
+        ]
       },
       "comex": {
         "title": "Comex",
@@ -260,8 +200,6 @@
         "demonstrates": "Structuring AI framing: from questionnaire to two AI-costed implementation paths.",
         "tag": "Strategy & Generative AI",
         "theme": "gouvernance-cadrage",
-        "challenge": "Executive committees face a growing volume of AI initiatives without structured tooling to prioritize, frame, and align them with company strategic objectives in a controlled timeframe.",
-        "solution": "An AI proposal generator powered by Claude: a structured framing questionnaire (19 questions), followed by an AI clarification exchange (up to 4 targeted questions), leading to two implementation proposals — a \"quick\" one (under 3 months, existing stack) and a \"balanced\" one (3-6 month MVP) — with budget, timeline and risks estimated by the AI.",
         "features": [
           {
             "icon": "📋",
@@ -284,8 +222,7 @@
           "Vite",
           "React",
           "TypeScript"
-        ],
-        "metrics": []
+        ]
       },
       "sirene": {
         "title": "Sirene",
@@ -293,8 +230,6 @@
         "demonstrates": "Making a public API accessible in natural language, with a lightweight model (Claude Haiku).",
         "tag": "API & NLP",
         "theme": "donnees-publiques",
-        "challenge": "Sales and operations teams waste valuable time identifying and qualifying companies through the standard INSEE Sirene interface. Rigid filter syntax and lack of semantic understanding hinder adoption.",
-        "solution": "An AI assistant that understands natural language queries and interrogates the INSEE Sirene API to return structured and filtered results — with no technical knowledge required from the user.",
         "features": [
           {
             "icon": "🔍",
@@ -318,8 +253,7 @@
           "React",
           "Vite",
           "Supabase"
-        ],
-        "metrics": []
+        ]
       },
       "dvf": {
         "title": "DVF",
@@ -327,8 +261,6 @@
         "demonstrates": "An agent that orchestrates tools: Claude understands the question, the code computes the figures.",
         "tag": "Data & Open Data",
         "theme": "donnees-publiques",
-        "challenge": "Analyzing DVF (Property Value Requests) data published by the DGFiP is tedious: multi-GB raw CSV format, no native visualization, and difficulty cross-referencing with geographic data.",
-        "solution": "A search platform for real estate and land transactions, with land price statistics by municipality from DGFiP open data.",
         "features": [
           {
             "icon": "📊",
@@ -347,8 +279,7 @@
           "Vercel AI SDK",
           "Claude (Anthropic API)",
           "DVF data (DGFiP)"
-        ],
-        "metrics": []
+        ]
       },
       "verifid": {
         "title": "ID Document Verifier",
@@ -356,8 +287,6 @@
         "demonstrates": "Combining AI reading with a deterministic calculation (MRZ check digits) to make verification more reliable.",
         "tag": "COMPLIANCE & VISION AI",
         "theme": "conformite-risques",
-        "challenge": "A subscription file with an illegible or incomplete ID gets stuck until a handler notices it and contacts the client — a back-and-forth cycle that degrades completion rates and burdens the back office.",
-        "solution": "A demonstration that checks the quality of an identity document at upload time (legibility, completeness, framing) and has the AI read its MRZ, then checks its mathematical consistency against ICAO 9303 — without ever judging its authenticity.",
         "features": [
           {
             "icon": "🔍",
@@ -380,8 +309,7 @@
           "ICAO 9303 Algorithm",
           "Node.js",
           "Vercel Functions"
-        ],
-        "metrics": []
+        ]
       },
       "mask": {
         "title": "mask",
@@ -389,8 +317,6 @@
         "demonstrates": "Evaluating an open-weight model, then putting it online with its results, failures included.",
         "tag": "OPEN-WEIGHT AI & PERSONAL DATA",
         "theme": "conformite-risques",
-        "challenge": "Before handing a document to a generative AI, lawyers, accountants and HR teams should strip identifying data from it: names, addresses, IBANs, social security numbers. If processing happens in the browser, the document never leaves the computer.",
-        "solution": "A pseudonymiser that runs entirely in the browser: rules for fixed formats, plus the open-weight camembert-ner model (MIT licence), converted by us and running in WebAssembly. Pasted text does not leave the computer, which was checked on the live version; only the model is downloaded, and each file is verified by checksum before use. Success thresholds were published before any test, and every change of course requires a dated amendment. As a preview, every replacement must be reviewed, and the measured limits are shown in the application. Thresholds, amendments and results are public: github.com/sebastiendonne-mig/mask",
         "features": [
           {
             "icon": "🔒",
@@ -415,19 +341,7 @@
           "Rules: regular expressions and checksums",
           "Hugging Face",
           "Vercel"
-        ],
-        "metrics": [
-          "On 15 fictitious documents written to be hard: 92.8% of items to pseudonymise detected, 181 of 195 (measured 24/10/2026)",
-          "In detail: names 96.7%, fixed-format numbers 95.2%, addresses 63.2% (measured 24/10/2026)",
-          "Converted model: zero masking differences from the original model on the development set (measured 24/10/2026)",
-          "First visit: 21.6 s median (24.3 s at most) on Chrome at a simulated 100 Mb/s, 220 MB downloaded once; under 1 s afterwards (measured 24/10/2026)"
-        ],
-        "image": {
-          "src": "/use-cases/mask.webp",
-          "width": 1440,
-          "height": 900,
-          "alt": "Screenshot of mask: a fictitious lawyer's letter, with the detected items highlighted and the preview banner."
-        }
+        ]
       }
     }
   },
