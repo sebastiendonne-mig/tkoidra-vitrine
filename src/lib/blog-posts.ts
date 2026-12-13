@@ -15,6 +15,16 @@ export interface BlogPost {
 
 const postsFr: BlogPost[] = [
   {
+    slug: "artex-agents-ia-offensifs",
+    title: "ARTEX : rien de nouveau, tout plus vite",
+    summary:
+      "Un outil de test d'intrusion piloté par l'IA, détourné, a valu trois alertes : Microsoft, CISA et FBI. Les techniques restent connues, c'est le rythme qui change — et ce que cela implique en gouvernance.",
+    tag: "Cybersécurité & IA",
+    readTime: "4 min",
+    sections: [],
+    mdFile: "content/blog/artex-agents-ia-offensifs.md",
+  },
+  {
     slug: "juge-llm-rag-assurance",
     title: "J'ai fait relire mon RAG par un autre LLM : ce qu'il a trouvé, et où il s'est trompé",
     summary:
