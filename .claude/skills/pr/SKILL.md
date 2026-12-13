@@ -25,7 +25,7 @@ Taper `/pr <n>` vaut demande explicite de Sébastien pour commiter, pousser la b
 1. **Contrôles** :
    - `git branch --show-current` → refus si `main` ou `master`.
    - `gh issue view <n> --json author,state,title,body` → si l'auteur n'est pas `sebastiendonne-mig` ou si l'issue est fermée, arrête-toi et dis pourquoi.
-   - Dans le corps, relève « Critères d'acceptation » et « Ne doit pas changer » (y compris sous un titre « Ajouté par /plan … », dont les précisions s'appliquent). Des critères non numérotés sont numérotés dans leur ordre d'apparition. Une section absente n'arrête pas le déroulé, mais bloque la proposition de fusion (étape 10).
+   - Dans le corps, relève « Critères d'acceptation » et « Ne doit pas changer » (y compris sous un titre « Ajouté par /plan … », dont les précisions s'appliquent). Des critères non numérotés sont numérotés dans leur ordre d'apparition. Une section est « vide » si aucun élément ne figure sous son titre, ni dans le texte d'origine ni sous un titre « Ajouté par /plan … ». Une section absente ou vide n'arrête pas le déroulé, mais bloque la proposition de fusion (étape 10).
    - `git fetch origin`, puis `git rev-list --count HEAD..origin/main` : si le résultat est supérieur à 0, la branche est en retard → `git merge origin/main`. **Jamais de rebase ni de force push.** En cas de conflit : `git merge --abort`, arrête-toi et liste les fichiers en conflit.
    - `git status --short` et `git diff origin/main --stat` : s'il n'y a aucun changement, arrête-toi.
 2. **Tests et build** : `npm test`, puis `npm run build`. En cas d'échec, corrige puis relance les deux. **Au plus 2 tentatives de correction** : si ça échoue encore après la deuxième, arrête-toi et rapporte la sortie brute (commande, code de sortie, erreur).
@@ -70,7 +70,7 @@ Taper `/pr <n>` vaut demande explicite de Sébastien pour commiter, pousser la b
    - Mets à jour la ligne « Prévisualisation » avec `gh pr edit <numéro de PR> --body-file -`, en relisant à nouveau contre les règles « Dépôt public ».
 9. **Relevé** : ce qui est visible en production face à la branche construite et lancée en local (la prévisualisation Vercel exige une connexion : ne la contourne pas, ne crée aucun lien de partage, ne te connecte à aucun compte).
    - **Pages touchées**, d'après `git diff origin/main --name-only` : un fichier propre à une page de `src/app/[lang]/` → cette page ; un article de `src/content/blog/` → l'article et `/fr/blog` ; dictionnaire, layout, composant, `src/lib/`, style global, middleware, configuration, dépendance, `public/`, ou doute → toutes les pages listées par `npm run build`. Chaque page en FR et en EN (blog en FR seulement). Seulement `.claude/`, `.github/`, documentation ou tests → écris « relevé sans objet : aucune page touchée » et passe à l'étape 10.
-   - **Version locale** : `git status --short` vide, puis `npm run build`. Vérifie que le port 3123 est libre (`lsof -nP -iTCP:3123 -sTCP:LISTEN` sans résultat ; sinon prends-en un autre, n'arrête jamais un processus que tu n'as pas lancé). Lance `node_modules/.bin/next start -H 127.0.0.1 -p 3123` en tâche de fond.
+   - **Version locale** : `git status --short` vide, puis `npm run build`. Choisis le port `<PORT>` : 3123 si `lsof -nP -iTCP:3123 -sTCP:LISTEN` ne renvoie rien, sinon un autre port que la même commande montre libre. N'arrête jamais un processus que tu n'as pas lancé. Le même `<PORT>` sert au lancement, aux adresses locales (`http://127.0.0.1:<PORT>/…`) et à la vérification après arrêt. Lance en tâche de fond `echo "PID=$$"; exec node_modules/.bin/next start -H 127.0.0.1 -p <PORT>`, et relève le `<PID>` affiché dans la sortie de la tâche (`exec` fait que le serveur garde ce numéro).
    - **S'il faut construire une autre version** que la branche courante : `git worktree add --detach <dossier temporaire hors du dépôt> <commit>`, puis `git worktree remove <dossier>`. Jamais de copie à la main, jamais `rm -rf`.
    - **Session isolée** (Playwright), à prouver à chaque relevé : ouvre `<SITE_URL de src/lib/site.ts>/fr?me=1`, pose `localStorage.setItem('pr-iso','1')`, `browser_close`, rouvre la même page : `pr-iso` doit être absent. S'il est resté, retire-le : le relevé est « non vérifiable (session non isolée) ».
    - **Capture** : fenêtre 1280 × 800. Pour chaque page, des deux côtés, ouvre l'URL avec `?me=1` (visite exclue des statistiques), vérifie l'adresse et le titre obtenus, puis lance `browser_evaluate` avec `filename: ".playwright-mcp/releve-<hash court>-<prod|local>-<page>.json"` (dossier ignoré par git) et cette fonction :
@@ -80,7 +80,14 @@ Taper `/pr <n>` vaut demande explicite de Sébastien pour commiter, pousser la b
      ```
 
      Images : seulement `src` et texte alternatif, aucune comparaison de captures d'écran.
-   - **Arrêt du serveur**, à la fin de chaque relevé, même interrompu ou en échec : `browser_close`, puis `kill` du processus que tu as lancé (`lsof -nP -tiTCP:3123 -sTCP:LISTEN`), puis vérifie que `lsof` ne renvoie plus rien. La tâche de fond signalée en échec (code 143) est alors attendue.
+   - **Arrêt du serveur**, à la fin de chaque relevé, même interrompu ou en échec : `browser_close`, puis arrête le `<PID>` relevé au lancement et ses enfants, et eux seuls (un processus n'est jamais désigné par le port qu'il écoute) :
+
+     ```bash
+     tree() { for c in $(pgrep -P "$1"); do tree "$c"; done; echo "$1"; }
+     pids=$(tree <PID>); echo "$pids" | xargs kill
+     ```
+
+     Vérifie ensuite que `lsof -nP -iTCP:<PORT> -sTCP:LISTEN` ne renvoie plus rien. S'il reste un écouteur, signale-le sans le tuer. La tâche de fond signalée en échec (code 143) est alors attendue.
    - **Comparaison**, page par page : `diff <(sed 's/,$//' <prod>.json) <(sed 's/,$//' <local>.json)`. Classe chaque écart en **ajouté / supprimé / modifié**, pour le texte, les liens et les images. Un déplacement (changement d'ordre) est un écart. Page absente d'un côté : tout est ajouté ou supprimé.
    - **Écart d'environnement** : un écart dû seulement à l'exécution locale (URL du site, analytics, date) est listé à part sous ce nom, avec sa cause constatée, et ne compte pas comme un changement. Sans cause démontrée, c'est un changement.
    - Page ou serveur en erreur, redirection vers une connexion : « non vérifiable », avec la raison.
@@ -88,7 +95,9 @@ Taper `/pr <n>` vaut demande explicite de Sébastien pour commiter, pousser la b
     - Critères : **tenu / non tenu / non vérifiable**, avec la preuve constatée (commande et code de sortie, ligne du relevé, fichier:ligne). Sans preuve observée, jamais « tenu ».
     - Ne doit pas changer : **intact / touché / non vérifiable**, avec la preuve.
     - Un écart du relevé qu'aucun critère ne demande est signalé, et rapproché des points « Ne doit pas changer ».
-    - **Blocage** : un critère « non tenu », un point « touché », ou une section absente de l'issue → première ligne du bloc : « ⛔ Fusion non proposée : <numéros et raisons> ». Aucune proposition de fusion.
+    - **Disparition non prévue** : un texte, un lien ou une image supprimé (y compris la partie retirée d'un texte modifié) qu'aucun critère ni point ne couvre. Chacune est listée en tête de « Pour Sébastien » et bloque la proposition de fusion. Une disparition demandée par un critère ne bloque pas ; un écart d'environnement démontré (étape 9) ne compte pas.
+    - **Lever ce blocage** : seulement par un accord explicite de Sébastien sur les disparitions listées, donné dans un message postérieur au signalement. Cet accord ne porte que sur cette liste et ne vaut pas demande de fusion.
+    - **Blocage** : un critère « non tenu », un point « touché », une disparition non prévue, ou une section absente ou vide dans l'issue (nomme-la) → première ligne du bloc : « ⛔ Fusion non proposée : <numéros et raisons> ». Aucune proposition de fusion.
     - « Non vérifiable » (critère, point ou relevé) ne bloque pas, mais s'affiche en première ligne : « ⚠️ Non vérifiable : <numéros et raisons> ».
     - Complète la description de la PR (`gh pr edit <numéro de PR> --body-file -`) : alertes en tête de « Pour Sébastien », coches et relevé à la place des « en attente ». Dépôt public : relis tout, remplace chaque montant (coût, plafond) présent dans le texte relevé par « [montant masqué] » ; aucun chemin absolu. Si la liste dépasse la taille permise, dis combien de lignes sont omises ; la liste complète va dans le rapport.
 11. **Rapport**, puis arrête-toi :
