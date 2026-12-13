@@ -70,7 +70,7 @@ Si la zone ci-dessus est vide ou n'est pas un numéro, demande le numéro de l'i
    **Sections proposées à l'étape 3** : affiche leur texte exact. Ajoute-les à l'issue uniquement après un accord explicite de Sébastien sur ces sections, dans son dernier message (s'il les modifie, réaffiche-les et attends un nouvel accord). Aucun texte existant de l'issue n'est modifié ni supprimé. Relis l'ajout contre les règles « Dépôt public » du CLAUDE.md, puis lance en une seule commande, sans écrire de fichier :
 
    ```bash
-   before=$(gh issue view <n> --json body -q .body) && [ -n "$before" ] || { echo "corps non lu : rien modifié"; exit 1; }
+   before=$(gh issue view <n> --json body -q .body) || { echo "corps non lu : rien modifié"; exit 1; }
    added=$(cat <<'EOF'
    ## Ajouté par /plan le <AAAA-MM-JJ>, validé par Sébastien
 
@@ -81,9 +81,11 @@ Si la zone ci-dessus est vide ou n'est pas un numéro, demande le numéro de l'i
    1. …
    EOF
    )
-   printf '%s\n\n%s\n' "$before" "$added" | gh issue edit <n> --body-file - || exit 1
-   after=$(gh issue view <n> --json body -q .body)
-   case "$after" in "$before"*) echo "texte existant intact" ;; *) echo "ALERTE : le texte existant a changé" ;; esac
+   if [ -n "$before" ]; then new=$(printf '%s\n\n%s' "$before" "$added"); else new=$added; fi
+   printf '%s\n' "$new" | gh issue edit <n> --body-file - || exit 1
+   after=$(gh issue view <n> --json body -q .body) || { echo "ALERTE : corps non relu après écriture"; exit 1; }
+   case "$after" in *"$added"*) echo "sections ajoutées présentes" ;; *) echo "ALERTE : sections ajoutées absentes" ;; esac
+   if [ -n "$before" ]; then case "$after" in "$before"*) echo "texte existant intact" ;; *) echo "ALERTE : le texte existant a changé" ;; esac; fi
    ```
 
    N'y mets que les sections manquantes. Rapporte la sortie et le code de sortie. Sans cet accord, aucune implémentation.
