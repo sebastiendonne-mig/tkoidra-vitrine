@@ -944,6 +944,45 @@
           "text": "Nothing goes to production without my explicit decision, after verification."
         }
       ],
+      "chain": {
+        "title": "The chain, from finding to production",
+        "intro": "These are the steps I follow to evolve this site. The agent proposes and executes; the decisions remain mine.",
+        "legendDecide": "I decide",
+        "legendAgent": "The agent executes",
+        "steps": [
+          {
+            "title": "Ticket",
+            "text": "A finding becomes a request, with verifiable criteria and what must not change.",
+            "skill": "/ticket",
+            "decision": "I approve"
+          },
+          {
+            "title": "Plan",
+            "text": "The steps, the risks and what will disappear, before any change.",
+            "skill": "/plan",
+            "decision": "I approve"
+          },
+          {
+            "title": "Build",
+            "text": "The coding agent works on a separate branch."
+          },
+          {
+            "title": "Checks",
+            "text": "Tests, review by a second agent, comparison with the live site.",
+            "skill": "/pr"
+          },
+          {
+            "title": "Merge",
+            "text": "I look at the preview, then give my approval in a separate message.",
+            "decision": "I decide"
+          },
+          {
+            "title": "Production",
+            "text": "The result is checked on the live site."
+          }
+        ],
+        "note": "/ticket, /plan and /pr are Claude Code skills: reusable instructions, versioned with the code. This chain is in place on this site and on Namu, not yet on all my demonstrators."
+      },
       "quote": "I develop with AI coding agents under this protocol. It is what makes it possible to move fast without losing control, and it is the same discipline I bring to your teams."
     },
     "cta": {

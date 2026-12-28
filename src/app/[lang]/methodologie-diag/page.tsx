@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { i18n } from "../../../../i18n-config";
 import { getDictionary } from "../../../get-dictionary";
 import { LINKEDIN_URL, SITE_URL } from "../../../lib/site";
+import { DeliveryChain, type DeliveryChainDict } from "./DeliveryChain";
 import { GuideExplorer, type Guide, type GuidesSectionDict } from "./GuideExplorer";
 import { PhaseStepper } from "./PhaseStepper";
 
@@ -38,7 +39,7 @@ interface MethodeDict {
   phases: Phase[];
   guidesSection: GuidesSectionDict;
   guides: Guide[];
-  operatingMode: { title: string; steps: TitledText[]; quote: string };
+  operatingMode: { title: string; steps: TitledText[]; chain: DeliveryChainDict; quote: string };
   cta: { text: string; button: string };
 }
 
@@ -280,6 +281,7 @@ export default async function MethodologieDiagPage({ params }: Props) {
                 ))}
               </ol>
             </div>
+            <DeliveryChain t={t.operatingMode.chain} />
             <blockquote className="border-l-2 border-accent pl-5 text-base italic leading-8 text-slate-200">
               {t.operatingMode.quote}
             </blockquote>

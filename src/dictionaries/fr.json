@@ -944,6 +944,45 @@
           "text": "Rien ne part en production sans ma décision explicite, après vérification."
         }
       ],
+      "chain": {
+        "title": "La chaîne, du constat à la production",
+        "intro": "Voici les étapes que je suis pour faire évoluer ce site. L'agent propose et exécute ; les décisions restent les miennes.",
+        "legendDecide": "Je décide",
+        "legendAgent": "L'agent exécute",
+        "steps": [
+          {
+            "title": "Ticket",
+            "text": "Un constat devient une demande, avec des critères vérifiables et ce qui ne doit pas changer.",
+            "skill": "/ticket",
+            "decision": "Je valide"
+          },
+          {
+            "title": "Plan",
+            "text": "Les étapes, les risques et ce qui disparaîtra, avant toute modification.",
+            "skill": "/plan",
+            "decision": "Je valide"
+          },
+          {
+            "title": "Réalisation",
+            "text": "L'agent de code travaille sur une branche séparée."
+          },
+          {
+            "title": "Contrôles",
+            "text": "Tests, relecture par un second agent, comparaison avec le site en ligne.",
+            "skill": "/pr"
+          },
+          {
+            "title": "Fusion",
+            "text": "Je regarde la préversion, puis je donne mon accord dans un message séparé.",
+            "decision": "Je décide"
+          },
+          {
+            "title": "Production",
+            "text": "Le résultat est vérifié sur le site en ligne."
+          }
+        ],
+        "note": "/ticket, /plan et /pr sont des skills Claude Code : des consignes réutilisables, versionnées avec le code. Cette chaîne est en place sur ce site et sur Namu, pas encore sur tous mes démonstrateurs."
+      },
       "quote": "Je développe avec des agents de code IA sous ce protocole. C'est ce qui permet d'aller vite sans perdre la maîtrise, et c'est la même discipline que j'apporte à vos équipes."
     },
     "cta": {
