@@ -7,8 +7,8 @@ import en from "../dictionaries/en.json" with { type: "json" };
 
 const sorted = (list: readonly string[]) => [...list].sort();
 
-test("demoOrder : 9 slugs, sans doublon", () => {
-  assert.equal(demoOrder.length, 9);
+test("demoOrder : 10 slugs, sans doublon", () => {
+  assert.equal(demoOrder.length, 10);
   assert.equal(new Set(demoOrder).size, demoOrder.length);
 });
 
@@ -25,7 +25,7 @@ test("sortByDemoOrder renvoie l'ordre cible", () => {
   const entries = Object.entries(fr.useCases.projects);
   assert.deepEqual(
     sortByDemoOrder(entries).map(([slug]) => slug),
-    ["assurconseil", "fraud", "mask", "lexguard", "dvf", "agap", "verifid", "sirene", "comex"],
+    ["assurconseil", "fraud", "mask", "namu", "lexguard", "dvf", "agap", "verifid", "sirene", "comex"],
   );
 });
 

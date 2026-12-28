@@ -10,4 +10,5 @@ export const appUrls: Record<string, string> = {
   lexguard: "https://lexguard.tkoidra.com",
   verifid: "https://verif.tkoidra.com/",
   mask: "https://mask.tkoidra.com",
+  namu: "https://namu.tkoidra.com",
 };

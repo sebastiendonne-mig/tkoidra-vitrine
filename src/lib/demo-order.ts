@@ -4,6 +4,7 @@ export const demoOrder = [
   "assurconseil",
   "fraud",
   "mask",
+  "namu",
   "lexguard",
   "dvf",
   "agap",
