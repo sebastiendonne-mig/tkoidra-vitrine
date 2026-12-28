@@ -393,7 +393,7 @@
     },
     "eyebrow": "Method",
     "title": "From Diagnosis to Controlled Production",
-    "lead": "In my experience, a generative AI project stumbles less on the model than on the move from prototype to production: data, security, costs, compliance, adoption. My method addresses these issues from day one, in three stages. The guides that follow draw on what I actually did on my online demonstrators, using fictional data.",
+    "lead": "In my experience, a generative AI project stumbles less on the model than on the move from prototype to production: data, security, costs, compliance, adoption. My method addresses these issues from day one, in three stages. The guides that follow draw on what I actually did on my online demonstrators, using data that is fictional, public or entered by the visitor.",
     "badges": [
       "SAFe RTE",
       "CSPO",
@@ -631,7 +631,7 @@
         ],
         "illustrations": [
           {
-            "text": "AssurConseil RAG: fictional corpus split by article, cited answers, refusal tested on an out-of-corpus question, two engines compared on the same question set. Known limitation: my automated citation check turned out to be too lenient; I am redoing it with an LLM judge, currently being calibrated.",
+            "text": "AssurConseil RAG: fictional corpus split by article, cited answers, refusal tested on an out-of-corpus question, two engines compared on the same question set. Known limitation: my automated citation check turned out to be too lenient on article numbers.",
             "appKey": "assurconseil"
           }
         ]
@@ -681,7 +681,7 @@
           "qualite",
           "llm-juge"
         ],
-        "inProgress": true,
+        "inProgress": false,
         "seenSometimes": "\"We tested it, it works.\" A few questions picked by the team, a flattering average score, and a threshold decided after seeing the results. The day an answer invents a contract condition, nobody understands how it got through the tests.",
         "howTo": [
           "**A reference question set (golden set) validated by the business**, representative of real questions, trick and out-of-scope cases included.",
@@ -705,8 +705,8 @@
         ],
         "illustrations": [
           {
-            "text": "AssurConseil RAG: floor set before the test, out-of-corpus question evaluated separately so that a good average cannot hide it, score of the old search engine frozen before it was retired. In progress: calibration of an LLM judge from another provider, with trap answers, blind human scoring and thresholds set before the test. Known limitation: the human reference is scored by a single person.",
-            "appKey": "assurconseil"
+            "text": "mask: thresholds written before any trial, a set of 15 difficult documents frozen before the model was measured. Result: 96.7% of names detected, threshold met; but 95.2% of fixed-format numbers and 63.2% of addresses, below thresholds I had set as blocking. Consequence: no final version, only a preview version, which displays its failures and asks users to review every replacement. Known limitation: fictional documents, and the final measurement on the test set still to be done.",
+            "appKey": "mask"
           }
         ]
       },
@@ -778,8 +778,12 @@
         ],
         "illustrations": [
           {
-            "text": "my demonstrators: fictional data only (I refused to send real claims to Fraud Agent); information displayed before sending (AI used, retention by the provider); training refused; Mistral inference through the European endpoint.",
+            "text": "my demonstrators: fictional or public data, except for what visitors enter themselves (I refused to send real claims to Fraud Agent); on Fraud Agent and AssurConseil RAG, and when uploading a document to Comex, information displayed before sending (AI used, retention by the provider); training refused; Mistral inference through the European endpoint.",
             "appKey": "fraud"
+          },
+          {
+            "text": "mask: the strictest answer to the question \"where does the data go?\". An open-weight model runs in the browser, and the text never leaves it. The trade-off: a model to download on the first visit, and results to review.",
+            "appKey": "mask"
           }
         ]
       },
@@ -848,7 +852,7 @@
         ],
         "illustrations": [
           {
-            "text": "my demonstrators: one branch and one pull request per increment, merged by me after testing in preview, then checked in production; it was the preview test, not the code review, that revealed a configuration flaw before production. Known limitation: my tests do not run in continuous integration yet."
+            "text": "my demonstrators: one branch and one pull request per increment, merge decided by me after testing in preview, then checked in production; it was the preview test, not the code review, that revealed a configuration flaw before production. On this site, Fraud Agent and mask, tests run in continuous integration and block the merge if they fail. Known limitation: this is not yet the case everywhere."
           }
         ]
       },
@@ -884,7 +888,7 @@
         ],
         "illustrations": [
           {
-            "text": "my demonstrators, known limitation: they do not have automated monitoring yet. An outage after a key change was spotted through testing, not by an alert; it led to a rule (add the new key, redeploy, test in production, and only then revoke the old one). This guide describes what I would put in place on a real project."
+            "text": "a probe checks every six hours that most of my demonstrators respond, and alerts me by email if one fails. Known limitation: it does not replay the main user path, so it would not notice a revoked key or an exhausted budget. An outage after a key change was spotted through testing; it led to a rule (add the new key, redeploy, test in production, and only then revoke the old one). The rest of this guide describes what I would put in place on a real project."
           }
         ]
       },
@@ -937,7 +941,7 @@
         },
         {
           "title": "Keep control of production",
-          "text": "Any command that touches it is run by a human, after verification."
+          "text": "Nothing goes to production without my explicit decision, after verification."
         }
       ],
       "quote": "I develop with AI coding agents under this protocol. It is what makes it possible to move fast without losing control, and it is the same discipline I bring to your teams."

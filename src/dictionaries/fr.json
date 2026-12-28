@@ -393,7 +393,7 @@
     },
     "eyebrow": "Méthode",
     "title": "Du diagnostic à la production maîtrisée",
-    "lead": "D'expérience, un projet d'IA générative bute moins sur le modèle que sur le passage du prototype à la production : données, sécurité, coûts, conformité, adoption. Ma méthode traite ces sujets dès le premier jour, en trois temps. Les guides qui suivent s'appuient sur ce que j'ai réellement fait sur mes démonstrateurs en ligne, sur données fictives.",
+    "lead": "D'expérience, un projet d'IA générative bute moins sur le modèle que sur le passage du prototype à la production : données, sécurité, coûts, conformité, adoption. Ma méthode traite ces sujets dès le premier jour, en trois temps. Les guides qui suivent s'appuient sur ce que j'ai réellement fait sur mes démonstrateurs en ligne, sur des données fictives, publiques ou saisies par le visiteur.",
     "badges": [
       "SAFe RTE",
       "CSPO",
@@ -631,7 +631,7 @@
         ],
         "illustrations": [
           {
-            "text": "AssurConseil RAG : corpus fictif découpé par articles, réponses citées, refus testé sur une question hors corpus, deux moteurs comparés sur le même jeu de questions. Limite assumée : mon contrôle automatique des citations s'est révélé trop permissif ; je le refais avec un LLM juge, en cours de calibration.",
+            "text": "AssurConseil RAG : corpus fictif découpé par articles, réponses citées, refus testé sur une question hors corpus, deux moteurs comparés sur le même jeu de questions. Limite assumée : mon contrôle automatique des citations s'est révélé trop permissif sur les numéros d'article.",
             "appKey": "assurconseil"
           }
         ]
@@ -681,7 +681,7 @@
           "qualite",
           "llm-juge"
         ],
-        "inProgress": true,
+        "inProgress": false,
         "seenSometimes": "« On a testé, ça marche. » Quelques questions choisies par l'équipe, un score moyen flatteur, et un seuil décidé après avoir vu les résultats. Le jour où une réponse invente une condition contractuelle, personne ne comprend comment les tests ont pu passer.",
         "howTo": [
           "**Un jeu de questions de référence (golden set) validé par le métier**, représentatif des vraies questions, cas pièges et hors périmètre compris.",
@@ -705,8 +705,8 @@
         ],
         "illustrations": [
           {
-            "text": "AssurConseil RAG : plancher fixé avant le test, question hors corpus évaluée à part pour qu'une bonne moyenne ne la masque pas, score de l'ancien moteur de recherche figé avant son retrait. En cours : calibration d'un LLM juge d'un autre fournisseur, avec réponses piégées, notation humaine à l'aveugle et seuils fixés avant le test. Limite assumée : la référence humaine est notée par une seule personne.",
-            "appKey": "assurconseil"
+            "text": "mask : seuils écrits avant tout essai, jeu de 15 documents difficiles figé avant la mesure du modèle. Résultat : 96,7 % des noms repérés, seuil atteint ; mais 95,2 % des numéros à format fixe et 63,2 % des adresses, sous des seuils que j'avais fixés comme bloquants. Conséquence : pas de version finale, seulement une préversion, qui affiche ses échecs et demande de relire chaque remplacement. Limite assumée : documents fictifs, et mesure finale sur le jeu de test encore à faire.",
+            "appKey": "mask"
           }
         ]
       },
@@ -778,8 +778,12 @@
         ],
         "illustrations": [
           {
-            "text": "mes démonstrateurs : données fictives uniquement (j'ai refusé l'envoi de vrais dossiers sur Fraud Agent) ; information affichée avant l'envoi (IA utilisées, conservation chez le fournisseur) ; entraînement refusé ; inférence Mistral via l'endpoint européen.",
+            "text": "mes démonstrateurs : des données fictives ou publiques, sauf ce que le visiteur saisit lui-même (j'ai refusé l'envoi de vrais dossiers sur Fraud Agent) ; sur Fraud Agent et AssurConseil RAG, et au dépôt d'un document sur Comex, information affichée avant l'envoi (IA utilisées, conservation chez le fournisseur) ; entraînement refusé ; inférence Mistral via l'endpoint européen.",
             "appKey": "fraud"
+          },
+          {
+            "text": "mask : la réponse la plus stricte à la question « où partent les données ? ». Un modèle open weight s'exécute dans le navigateur, et le texte ne le quitte pas. Contrepartie : un modèle à télécharger à la première visite, et des résultats à relire.",
+            "appKey": "mask"
           }
         ]
       },
@@ -848,7 +852,7 @@
         ],
         "illustrations": [
           {
-            "text": "mes démonstrateurs : une branche et une demande de fusion par lot, fusion par moi après test en préversion, vérification en production ensuite ; c'est le test en préversion, pas la relecture du code, qui a révélé un défaut de configuration avant la production. Limite assumée : mes tests ne tournent pas encore en intégration continue."
+            "text": "mes démonstrateurs : une branche et une demande de fusion par lot, fusion décidée par moi après test en préversion, vérification en production ensuite ; c'est le test en préversion, pas la relecture du code, qui a révélé un défaut de configuration avant la production. Sur ce site, Fraud Agent et mask, les tests tournent en intégration continue et bloquent la fusion en cas d'échec. Limite assumée : ce n'est pas encore le cas partout."
           }
         ]
       },
@@ -884,7 +888,7 @@
         ],
         "illustrations": [
           {
-            "text": "mes démonstrateurs, limite assumée : ils n'ont pas encore de surveillance automatique. Une panne survenue après un changement de clé a été repérée en testant, pas par une alerte ; elle a produit une règle (ajouter la nouvelle clé, redéployer, tester en production, puis seulement révoquer l'ancienne). Ce guide décrit ce que je mettrais en place sur un projet réel."
+            "text": "une sonde vérifie toutes les six heures que la plupart de mes démonstrateurs répondent, et m'alerte par e-mail en cas d'échec. Limite assumée : elle ne rejoue pas le parcours principal, et ne verrait donc pas une clé révoquée ou un budget atteint. Une panne survenue après un changement de clé a été repérée en testant ; elle a produit une règle (ajouter la nouvelle clé, redéployer, tester en production, puis seulement révoquer l'ancienne). Le reste de ce guide décrit ce que je mettrais en place sur un projet réel."
           }
         ]
       },
@@ -937,7 +941,7 @@
         },
         {
           "title": "Garder la main sur la production",
-          "text": "Toute commande qui la touche est lancée par un humain, après vérification."
+          "text": "Rien ne part en production sans ma décision explicite, après vérification."
         }
       ],
       "quote": "Je développe avec des agents de code IA sous ce protocole. C'est ce qui permet d'aller vite sans perdre la maîtrise, et c'est la même discipline que j'apporte à vos équipes."
