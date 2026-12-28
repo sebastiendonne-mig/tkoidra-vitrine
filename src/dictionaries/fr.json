@@ -705,7 +705,7 @@
         ],
         "illustrations": [
           {
-            "text": "mask : seuils écrits avant tout essai, jeu de 15 documents difficiles figé avant la mesure du modèle. Résultat : 96,7 % des noms repérés, seuil atteint ; mais 95,2 % des numéros à format fixe et 63,2 % des adresses, sous des seuils que j'avais fixés comme bloquants. Conséquence : une préversion, qui affiche ses échecs et demande de relire chaque remplacement. Limite assumée : documents fictifs, et mesure finale sur le jeu de test encore à faire.",
+            "text": "mask : seuils écrits avant tout essai, jeu de 15 documents difficiles figé avant la mesure du modèle. Résultat : 96,7 % des noms repérés, seuil atteint ; mais 95,2 % des numéros à format fixe et 63,2 % des adresses, sous des seuils que j'avais fixés comme bloquants. Conséquence : pas de version finale, seulement une préversion, qui affiche ses échecs et demande de relire chaque remplacement. Limite assumée : documents fictifs, et mesure finale sur le jeu de test encore à faire.",
             "appKey": "mask"
           }
         ]

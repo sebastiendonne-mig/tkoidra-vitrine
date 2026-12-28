@@ -705,7 +705,7 @@
         ],
         "illustrations": [
           {
-            "text": "mask: thresholds written before any trial, a set of 15 difficult documents frozen before the model was measured. Result: 96.7% of names detected, threshold met; but 95.2% of fixed-format numbers and 63.2% of addresses, below thresholds I had set as blocking. Consequence: a preview version, which displays its failures and asks users to review every replacement. Known limitation: fictional documents, and the final measurement on the test set still to be done.",
+            "text": "mask: thresholds written before any trial, a set of 15 difficult documents frozen before the model was measured. Result: 96.7% of names detected, threshold met; but 95.2% of fixed-format numbers and 63.2% of addresses, below thresholds I had set as blocking. Consequence: no final version, only a preview version, which displays its failures and asks users to review every replacement. Known limitation: fictional documents, and the final measurement on the test set still to be done.",
             "appKey": "mask"
           }
         ]
