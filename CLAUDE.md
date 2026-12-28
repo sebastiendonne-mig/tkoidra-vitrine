@@ -8,8 +8,8 @@
 - Pages générées statiquement au build (`generateStaticParams` sur les routes `[lang]`).
 - Seule logique exécutée à la requête : `middleware.ts`. Il renvoie 410 sur `/en/blog` et `/en/blog/*`, laisse passer `/_next`, `manifest.json`, `favicon.ico` et les chemins contenant un point, et redirige (307) tout chemin sans préfixe de langue vers `/fr` ou `/en` selon `Accept-Language`.
 
-## Démos IA (9 applications externes)
-- Slugs : agap, comex, sirene, dvf, assurconseil, fraud, lexguard, verifid, mask.
+## Démos IA (10 applications externes)
+- Slugs : agap, comex, sirene, dvf, assurconseil, fraud, lexguard, verifid, mask, namu.
 - URL : `appUrls` dans `src/lib/app-urls.ts` (source unique, importée par `use-cases/page.tsx` et `methodologie-diag/GuideExplorer.tsx`).
 - Contenu : `useCases.projects.<slug>` dans `fr.json` et `en.json`. Ce ne sont pas des routes internes du repo.
 

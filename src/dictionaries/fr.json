@@ -11,11 +11,11 @@
   "home": {
     "metadata": {
       "title": "Des projets IA qui cadrent avec vos contraintes | TKoidra",
-      "description": "Sébastien Donné, Product Owner IA : cadrage, construction et adoption de solutions d'IA générative. Neuf démonstrateurs en ligne, testables."
+      "description": "Sébastien Donné, Product Owner IA : cadrage, construction et adoption de solutions d'IA générative. Dix démonstrateurs en ligne, testables."
     },
     "badge": "TKoidra",
     "title": "Des projets IA qui cadrent avec vos contraintes.",
-    "intro": "Je suis Sébastien Donné, Product Owner IA. Je cadre, construis et fais adopter des solutions d'IA générative, en m'appuyant sur quinze ans d'agilité à l'échelle et de conduite du changement. Neuf démonstrateurs en ligne le montrent.",
+    "intro": "Je suis Sébastien Donné, Product Owner IA. Je cadre, construis et fais adopter des solutions d'IA générative, en m'appuyant sur quinze ans d'agilité à l'échelle et de conduite du changement. Dix démonstrateurs en ligne le montrent.",
     "cta": "Voir les cas d'usage",
     "methodLink": "Découvrir la méthode",
     "demos": {
@@ -25,13 +25,13 @@
         { "slug": "fraud", "name": "Fraud Agent", "text": "Agent de pré-instruction de sinistres : des règles décident du routage, un agent Claude propose, un gestionnaire valide." },
         { "slug": "mask", "name": "mask", "text": "Pseudonymisation de texte dans le navigateur avec un modèle open weight." }
       ],
-      "allLink": "Voir les 9 cas d'usage"
+      "allLink": "Voir les 10 cas d'usage"
     },
     "explore": {
       "heading": "Explorer",
       "blogLangNote": "",
       "items": [
-        { "key": "useCases", "title": "Cas d'usage", "text": "Neuf démonstrateurs IA testables en ligne, classés par thème." },
+        { "key": "useCases", "title": "Cas d'usage", "text": "Dix démonstrateurs IA testables en ligne, classés par thème." },
         { "key": "method", "title": "Méthode", "text": "Diagnostiquer, construire, exploiter : ma façon de mener un projet IA." },
         { "key": "blog", "title": "Deep Dives", "text": "Articles de fond sur les projets IA, le métier de Product Owner IA et la conformité." },
         { "key": "profile", "title": "Profil", "text": "Parcours, compétences et certifications." }
@@ -57,7 +57,8 @@
       { "key": "documents-rag", "label": "Documents & RAG" },
       { "key": "gouvernance-cadrage", "label": "Gouvernance & cadrage" },
       { "key": "donnees-publiques", "label": "Données publiques" },
-      { "key": "conformite-risques", "label": "Conformité & risques" }
+      { "key": "conformite-risques", "label": "Conformité & risques" },
+      { "key": "connaissance-de-soi", "label": "Connaissance de soi" }
     ],
     "overview": {
       "allLabel": "Tous",
@@ -340,6 +341,39 @@
           "onnxruntime-web (WebAssembly)",
           "Règles : expressions régulières et clés de contrôle",
           "Hugging Face",
+          "Vercel"
+        ]
+      },
+      "namu": {
+        "title": "Namu",
+        "description": "Un entretien avec une IA, de douze questions au plus, pour mieux se connaître.",
+        "demonstrates": "Encadrer une IA qui parle d'une personne : extraits vérifiés par le code, portrait relu par un second appel au modèle avant affichage.",
+        "tag": "IA conversationnelle & voix",
+        "theme": "connaissance-de-soi",
+        "features": [
+          {
+            "icon": "🎙️",
+            "title": "À voix haute ou par écrit",
+            "description": "Les questions arrivent une à une, à partir des réponses. La dictée est celle du navigateur ou du clavier, et le texte se corrige avant l'envoi."
+          },
+          {
+            "icon": "💬",
+            "title": "Un portrait appuyé sur vos mots",
+            "description": "Le portrait cite des extraits exacts des réponses. Il propose des hypothèses : ce n'est ni un bilan de compétences, ni un test psychologique."
+          },
+          {
+            "icon": "🔒",
+            "title": "Rien à l'IA sans accord",
+            "description": "Les réponses ne partent vers Claude (Anthropic) qu'après accord. Namu ne les enregistre pas sur son serveur."
+          }
+        ],
+        "stack": [
+          "Claude Opus (API Anthropic)",
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Zod",
+          "Dictée du navigateur ou du clavier",
           "Vercel"
         ]
       }

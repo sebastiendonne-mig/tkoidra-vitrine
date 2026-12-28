@@ -11,11 +11,11 @@
   "home": {
     "metadata": {
       "title": "AI projects that fit your constraints | TKoidra",
-      "description": "Sébastien Donné, AI Product Owner: framing, building and driving the adoption of generative AI solutions. Nine live demonstrators you can test."
+      "description": "Sébastien Donné, AI Product Owner: framing, building and driving the adoption of generative AI solutions. Ten live demonstrators you can test."
     },
     "badge": "TKoidra",
     "title": "AI projects that fit your constraints.",
-    "intro": "I'm Sébastien Donné, an AI Product Owner. I frame, build and drive the adoption of generative AI solutions, drawing on fifteen years of scaled agile and change management. Nine live demonstrators show how.",
+    "intro": "I'm Sébastien Donné, an AI Product Owner. I frame, build and drive the adoption of generative AI solutions, drawing on fifteen years of scaled agile and change management. Ten live demonstrators show how.",
     "cta": "See the use cases",
     "methodLink": "Discover the method",
     "demos": {
@@ -25,13 +25,13 @@
         { "slug": "fraud", "name": "Fraud Agent", "text": "Claims pre-assessment agent: business rules set the routing, a Claude agent proposes, a handler decides." },
         { "slug": "mask", "name": "mask", "text": "Text pseudonymisation in the browser with an open-weight model." }
       ],
-      "allLink": "See all 9 use cases"
+      "allLink": "See all 10 use cases"
     },
     "explore": {
       "heading": "Explore",
       "blogLangNote": "(in French)",
       "items": [
-        { "key": "useCases", "title": "Use cases", "text": "Nine AI demonstrators you can test online, grouped by theme." },
+        { "key": "useCases", "title": "Use cases", "text": "Ten AI demonstrators you can test online, grouped by theme." },
         { "key": "method", "title": "Method", "text": "Diagnose, build, operate: how I lead an AI project." },
         { "key": "blog", "title": "Deep Dives", "text": "In-depth articles on AI projects, the AI Product Owner role and compliance." },
         { "key": "profile", "title": "Profile", "text": "Career, skills and certifications." }
@@ -57,7 +57,8 @@
       { "key": "documents-rag", "label": "Documents & RAG" },
       { "key": "gouvernance-cadrage", "label": "Governance & Framing" },
       { "key": "donnees-publiques", "label": "Public Data" },
-      { "key": "conformite-risques", "label": "Compliance & Risk" }
+      { "key": "conformite-risques", "label": "Compliance & Risk" },
+      { "key": "connaissance-de-soi", "label": "Self-knowledge" }
     ],
     "overview": {
       "allLabel": "All",
@@ -340,6 +341,39 @@
           "onnxruntime-web (WebAssembly)",
           "Rules: regular expressions and checksums",
           "Hugging Face",
+          "Vercel"
+        ]
+      },
+      "namu": {
+        "title": "Namu",
+        "description": "An interview with an AI, twelve questions at most, to get to know yourself better.",
+        "demonstrates": "Putting guardrails on an AI that describes a person: excerpts checked by code, portrait reviewed by a second model call before it is shown.",
+        "tag": "Conversational AI & Voice",
+        "theme": "connaissance-de-soi",
+        "features": [
+          {
+            "icon": "🎙️",
+            "title": "Out loud or in writing",
+            "description": "Questions come one at a time, based on the answers. Dictation uses the browser or the keyboard, and the text can be corrected before sending."
+          },
+          {
+            "icon": "💬",
+            "title": "A portrait grounded in your words",
+            "description": "The portrait quotes exact excerpts from the answers. It offers hypotheses: it is neither a formal skills assessment nor a psychological test."
+          },
+          {
+            "icon": "🔒",
+            "title": "Nothing goes to the AI without consent",
+            "description": "Answers are sent to Claude (Anthropic) only after consent. Namu does not store them on its server."
+          }
+        ],
+        "stack": [
+          "Claude Opus (Anthropic API)",
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Zod",
+          "Browser or keyboard dictation",
           "Vercel"
         ]
       }
