@@ -924,6 +924,71 @@
         ]
       }
     ],
+    "agentLoop": {
+      "title": "Under the hood: the loop of a bounded agent",
+      "intro": "An AI agent is not a prompt: it is a loop. The model picks an action, the code executes it, then the model decides what comes next. This is the loop inside Fraud Agent, which prepares the handling of fictional claims, with what comes before it, what comes after it and what stops it.",
+      "actors": {
+        "code": "Code",
+        "model": "AI model",
+        "human": "Human"
+      },
+      "before": [
+        {
+          "title": "Rules first",
+          "text": "Four rules compute a score and set the claim's minimum level of scrutiny.",
+          "actor": "code"
+        },
+        {
+          "title": "One-way triage",
+          "text": "A small model (Jev) reads the texts. It can raise that level by one step, never lower it.",
+          "actor": "model"
+        }
+      ],
+      "loop": {
+        "title": "The loop",
+        "actor": "Claude",
+        "steps": [
+          "Claude reads the claim and the results obtained so far.",
+          "It picks a tool from a closed list.",
+          "The code runs the tool and returns the result."
+        ],
+        "again": "Another turn if needed, six at most",
+        "toolsLabel": "Its tools, none with any real effect",
+        "tools": [
+          "Read the repairer's history",
+          "Calculate the recovery amount",
+          "Propose a decision"
+        ]
+      },
+      "after": [
+        {
+          "title": "The code checks",
+          "text": "The recovery amount is calculated by the code, never by the model, and any correction is flagged.",
+          "actor": "code"
+        },
+        {
+          "title": "A claims handler decides",
+          "text": "They approve, or reject with a reason. The agent then writes a draft: nothing is actually sent.",
+          "actor": "human"
+        }
+      ],
+      "stopsTitle": "What stops the loop",
+      "stops": [
+        {
+          "title": "The normal stop",
+          "text": "The agent submits its proposal and pauses. Without a human decision, the claim does not move forward."
+        },
+        {
+          "title": "The forced stop",
+          "text": "Before each turn, the code checks three limits: six turns, three minutes, a token cap."
+        },
+        {
+          "title": "The planned failure",
+          "text": "The visitor sees a recorded run, labelled as such, or a clear message. Never a raw error."
+        }
+      ],
+      "note": "This diagram describes the claim analysis; after the human decision, the draft is written in a second, shorter loop with its own tool. On the three claims recorded for the demonstration, one or two turns were enough. Known limitation: the thresholds are demonstration choices, not calibrated on real data."
+    },
     "operatingMode": {
       "title": "My operating mode: AI accelerates, humans decide",
       "steps": [

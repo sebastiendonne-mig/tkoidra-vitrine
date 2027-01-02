@@ -924,6 +924,71 @@
         ]
       }
     ],
+    "agentLoop": {
+      "title": "Dans le moteur : la boucle d'un agent encadré",
+      "intro": "Un agent IA n'est pas un prompt : c'est une boucle. Le modèle choisit une action, le code l'exécute, puis le modèle décide de la suite. Voici celle de Fraud Agent, qui prépare l'instruction de sinistres fictifs, avec ce qui la précède, ce qui la suit et ce qui l'arrête.",
+      "actors": {
+        "code": "Code",
+        "model": "Modèle IA",
+        "human": "Humain"
+      },
+      "before": [
+        {
+          "title": "Les règles d'abord",
+          "text": "Quatre règles calculent un score et fixent le niveau de contrôle minimal du dossier.",
+          "actor": "code"
+        },
+        {
+          "title": "Un triage à sens unique",
+          "text": "Un petit modèle (Jev) lit les textes. Il peut relever ce niveau d'un cran, jamais l'abaisser.",
+          "actor": "model"
+        }
+      ],
+      "loop": {
+        "title": "La boucle",
+        "actor": "Claude",
+        "steps": [
+          "Claude lit le dossier et les résultats déjà obtenus.",
+          "Il choisit un outil dans une liste fermée.",
+          "Le code exécute l'outil et lui rend le résultat."
+        ],
+        "again": "Un nouveau tour si nécessaire, six au maximum",
+        "toolsLabel": "Ses outils, tous sans effet réel",
+        "tools": [
+          "Lire l'historique du réparateur",
+          "Calculer le montant du recours",
+          "Proposer une décision"
+        ]
+      },
+      "after": [
+        {
+          "title": "Le code vérifie",
+          "text": "Le montant du recours est calculé par le code, jamais par le modèle, et toute correction est signalée.",
+          "actor": "code"
+        },
+        {
+          "title": "Un gestionnaire décide",
+          "text": "Il valide, ou rejette avec un motif. L'agent rédige ensuite un brouillon : aucun envoi réel.",
+          "actor": "human"
+        }
+      ],
+      "stopsTitle": "Ce qui arrête la boucle",
+      "stops": [
+        {
+          "title": "L'arrêt normal",
+          "text": "L'agent dépose sa proposition et s'interrompt. Sans décision humaine, le dossier n'avance pas."
+        },
+        {
+          "title": "L'arrêt forcé",
+          "text": "Avant chaque tour, le code vérifie trois limites : six tours, trois minutes, un plafond de tokens."
+        },
+        {
+          "title": "L'échec prévu",
+          "text": "Le visiteur voit une exécution enregistrée, signalée comme telle, ou un message clair. Jamais d'erreur brute."
+        }
+      ],
+      "note": "Ce schéma décrit l'analyse du dossier ; après la décision humaine, le brouillon est rédigé dans une seconde boucle, plus courte, avec son propre outil. Sur les trois dossiers enregistrés pour la démonstration, un ou deux tours ont suffi. Limite assumée : les seuils sont des choix de démonstration, non calibrés sur des données réelles."
+    },
     "operatingMode": {
       "title": "Mon mode opératoire : l'IA accélère, l'humain décide",
       "steps": [

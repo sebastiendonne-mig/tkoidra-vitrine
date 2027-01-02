@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { i18n } from "../../../../i18n-config";
+import { OpenAppButton } from "../../../components/OpenAppButton";
 import { getDictionary } from "../../../get-dictionary";
+import { appUrls } from "../../../lib/app-urls";
 import { LINKEDIN_URL, SITE_URL } from "../../../lib/site";
+import { AgentLoop, type AgentLoopDict } from "./AgentLoop";
 import { DeliveryChain, type DeliveryChainDict } from "./DeliveryChain";
 import { GuideExplorer, type Guide, type GuidesSectionDict } from "./GuideExplorer";
 import { PhaseStepper } from "./PhaseStepper";
@@ -39,6 +42,7 @@ interface MethodeDict {
   phases: Phase[];
   guidesSection: GuidesSectionDict;
   guides: Guide[];
+  agentLoop: AgentLoopDict;
   operatingMode: { title: string; steps: TitledText[]; chain: DeliveryChainDict; quote: string };
   cta: { text: string; button: string };
 }
@@ -245,6 +249,16 @@ export default async function MethodologieDiagPage({ params }: Props) {
             coldStartGuide={coldStartGuide}
           />
         </section>
+
+        {/* Boucle agentique de Fraud Agent */}
+        <AgentLoop t={t.agentLoop}>
+          <OpenAppButton
+            href={appUrls.fraud}
+            label={dict.useCases.appLink.label}
+            newTabLabel={t.labels.newTab}
+            appName={appNames.fraud}
+          />
+        </AgentLoop>
 
         {/* Mode opératoire */}
         <section
